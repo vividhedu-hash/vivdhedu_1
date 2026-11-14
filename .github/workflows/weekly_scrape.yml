@@ -59,18 +59,22 @@ jobs:
     needs: [scrape]
     if: always()
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+      - name: Install dependencies
+        run: pip install -r requirements.txt
       - name: Trigger ROI recompute
         if: github.event.inputs.dry_run != 'true'
-        run: |
-          curl -X POST "$API_BASE/api/v1/admin/recompute-roi" \
-            -H "X-API-KEY: $API_KEY_ADMIN" \
-            -H "Content-Type: application/json" \
-            --fail --silent --show-error
+        run: python -m scripts.compute_roi
         env:
-          API_BASE: ${{ secrets.API_BASE_URL }}
-          API_KEY_ADMIN: ${{ secrets.API_KEY_ADMIN }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
       - name: Notify on failure
         if: failure()
         run: echo "Weekly scrape pipeline had failures. Check GitHub Actions logs."

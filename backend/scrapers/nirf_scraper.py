@@ -129,7 +129,10 @@ class NIRFScraper(BaseScraper):
         
         logger.info(f"[NIRF] Scraping Wikipedia: {self.WIKI_URL}")
         try:
-            response = await self.get(self.WIKI_URL)
+            wiki_headers = {
+                "User-Agent": "IndiaLensBot/1.0 (research; contact@indialens.in; +https://indialens.in/bot)"
+            }
+            response = await self.get(self.WIKI_URL, headers=wiki_headers)
             rows = self._parse_wikipedia(response.text)
             
             if not rows:

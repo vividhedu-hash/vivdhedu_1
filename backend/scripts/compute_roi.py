@@ -28,10 +28,17 @@ try:
 except ImportError:
     pass
 
-DATABASE_URL = os.environ.get(
+def _normalize(url: str) -> str:
+    if url.startswith("postgresql://"):
+        return url.replace("postgresql://", "postgresql+asyncpg://", 1)
+    if url.startswith("postgres://"):
+        return url.replace("postgres://", "postgresql+asyncpg://", 1)
+    return url
+
+DATABASE_URL = _normalize(os.environ.get(
     "DATABASE_URL",
     "postgresql+asyncpg://indialens:indialens_dev@localhost:5432/indialens",
-)
+))
 
 
 async def recompute():
@@ -42,6 +49,7 @@ async def recompute():
     Session = async_sessionmaker(engine, class_=AsyncSession, expire_on_commit=False)
 
     async with Session() as db:
+        # 1. Fetch all programs
         result = await db.execute(text("""
             SELECT
                 p.id AS program_id,
@@ -60,23 +68,33 @@ async def recompute():
             WHERE p.is_active = TRUE
         """))
         programs = [dict(r._mapping) for r in result]
+
+        # 2. Fetch all current salary trajectories in ONE single query
+        traj_result = await db.execute(text("""
+            SELECT program_id, year_number, p25_inr, p50_inr, p75_inr
+            FROM salary_trajectories
+            WHERE is_current = TRUE
+        """))
+        trajectories_by_pid = {}
+        for row in traj_result:
+            pid = str(row.program_id)
+            if pid not in trajectories_by_pid:
+                trajectories_by_pid[pid] = {}
+            trajectories_by_pid[pid][f"y{row.year_number}"] = {
+                "p25": row.p25_inr,
+                "p50": row.p50_inr,
+                "p75": row.p75_inr,
+            }
+
         written = 0
         skipped = 0
 
+        pids_to_retire = []
+        rows_to_insert = []
+
         for prog in programs:
             pid = str(prog["program_id"])
-            traj_rows = await db.execute(text("""
-                SELECT year_number, p25_inr, p50_inr, p75_inr
-                FROM salary_trajectories
-                WHERE program_id = :pid AND is_current = TRUE
-            """), {"pid": pid})
-            traj = {}
-            for row in traj_rows:
-                traj[f"y{row.year_number}"] = {
-                    "p25": row.p25_inr,
-                    "p50": row.p50_inr,
-                    "p75": row.p75_inr,
-                }
+            traj = trajectories_by_pid.get(pid, {})
             if "y1" not in traj:
                 skipped += 1
                 continue
@@ -87,30 +105,15 @@ async def recompute():
             prog["placement_rate_pct"] = placement
             scores = compute_roi(prog, traj)
 
-            # Never persist a score built from invented inputs. When real fee or
-            # placement data is absent, compute_roi returns data_complete=False
-            # with None figures; writing those (or the old 0.0/0.35/0.70 defaults
-            # below) is how 19 unmeasured colleges ended up showing confident
-            # ROI numbers. Leave them unscored until a scraper supplies data.
+            # Never persist a score built from invented inputs.
             if not scores.get("data_complete"):
                 skipped += 1
                 continue
 
             sub = scores.get("sub_scores") or {}
             comp = scores["composite_score"]
-            await db.execute(text("""
-                UPDATE roi_scores SET is_current = FALSE
-                WHERE program_id = :pid AND is_current = TRUE
-            """), {"pid": pid})
-            await db.execute(text("""
-                INSERT INTO roi_scores
-                    (program_id, model_version, composite_score, financial_roi_pct,
-                     risk_score, optionality_score, mobility_score, satisfaction_score,
-                     network_score, ci_low, ci_high, confidence_level, is_current)
-                VALUES
-                    (:pid, 'v1.0-live', :comp, :fin, :risk, :opt, :mob, :sat, :net,
-                     :ci_l, :ci_h, :conf, TRUE)
-            """), {
+            pids_to_retire.append(pid)
+            rows_to_insert.append({
                 "pid": pid,
                 "comp": comp,
                 "fin": scores["financial_roi_pct"],
@@ -124,6 +127,23 @@ async def recompute():
                 "conf": scores.get("confidence_level", "High"),
             })
             written += 1
+
+        if pids_to_retire:
+            await db.execute(text("""
+                UPDATE roi_scores SET is_current = FALSE
+                WHERE program_id = ANY(:pids) AND is_current = TRUE
+            """), {"pids": pids_to_retire})
+
+        for row_data in rows_to_insert:
+            await db.execute(text("""
+                INSERT INTO roi_scores
+                    (program_id, model_version, composite_score, financial_roi_pct,
+                     risk_score, optionality_score, mobility_score, satisfaction_score,
+                     network_score, ci_low, ci_high, confidence_level, is_current)
+                VALUES
+                    (:pid, 'v1.0-live', :comp, :fin, :risk, :opt, :mob, :sat, :net,
+                     :ci_l, :ci_h, :conf, TRUE)
+            """), row_data)
 
         await db.commit()
         print(f"ROI recomputed for {written} programs ({skipped} skipped — insufficient real data)")
