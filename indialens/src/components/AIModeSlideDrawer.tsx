@@ -484,8 +484,8 @@ export function AIModeSlideDrawer() {
                   <div className="space-y-2">
                     <span className="text-[11px] font-mono text-ink-3 uppercase">Active Memory Facts</span>
                     <div className="space-y-1.5">
-                      {state.facts.length > 0 ? (
-                        state.facts.map((fact, idx) => (
+                      {Object.values(state?.facts || {}).length > 0 ? (
+                        Object.values(state?.facts || {}).map((fact, idx) => (
                           <div
                             key={idx}
                             className="p-2.5 rounded-lg border border-line/15 bg-chip/30 flex items-center justify-between text-[12px]"

@@ -20,6 +20,62 @@ export function getSupabaseAnonKey(): string {
   );
 }
 
+export interface SupabaseRestResult<T> {
+  data: T | null;
+  count: number | null;
+}
+
+export async function fetchSupabaseRestWithCount<T>(
+  endpoint: string,
+  options: RequestInit & { timeoutMs?: number; reportToken?: string } = {},
+): Promise<SupabaseRestResult<T>> {
+  const supabaseUrl = getSupabaseUrl();
+  const anonKey = getSupabaseAnonKey();
+
+  if (!supabaseUrl || !anonKey) return { data: null, count: null };
+
+  const url = `${supabaseUrl}/rest/v1/${endpoint.replace(/^\//, "")}`;
+  const { timeoutMs = 4000, reportToken, ...rest } = options;
+
+  try {
+    const fetchOptions: RequestInit = {
+      ...rest,
+      headers: {
+        apikey: anonKey,
+        Authorization: `Bearer ${anonKey}`,
+        "Content-Type": "application/json",
+        Prefer: "count=exact",
+        ...(reportToken ? { "x-report-token": reportToken } : {}),
+        ...options.headers,
+      },
+      signal: options.signal ?? AbortSignal.timeout(timeoutMs),
+    };
+
+    if (!options.method || options.method === "GET") {
+      (fetchOptions as any).next = (options as any).next ?? { revalidate: 120 };
+    }
+
+    const res = await fetch(url, fetchOptions);
+
+    if (!res.ok) return { data: null, count: null };
+
+    let totalCount: number | null = null;
+    const contentRange = res.headers.get("content-range");
+    if (contentRange) {
+      const match = contentRange.match(/\/(\d+|\*)$/);
+      if (match && match[1] !== "*") {
+        totalCount = parseInt(match[1], 10);
+      }
+    }
+
+    const text = await res.text();
+    const data = text ? (JSON.parse(text) as T) : ({} as T);
+    return { data, count: totalCount };
+  } catch {
+    return { data: null, count: null };
+  }
+}
+
 export async function fetchSupabaseRest<T>(
   endpoint: string,
   options: RequestInit & { timeoutMs?: number; reportToken?: string } = {},
@@ -30,7 +86,7 @@ export async function fetchSupabaseRest<T>(
   if (!supabaseUrl || !anonKey) return null;
 
   const url = `${supabaseUrl}/rest/v1/${endpoint.replace(/^\//, "")}`;
-  const { timeoutMs = 1200, reportToken, ...rest } = options;
+  const { timeoutMs = 4000, reportToken, ...rest } = options;
 
   try {
     const fetchOptions: RequestInit = {

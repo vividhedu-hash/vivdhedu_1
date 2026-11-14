@@ -47,16 +47,16 @@ export function allowMockFallback(): boolean {
 }
 
 /**
- * Optional PostgREST catalogue fallback. Off unless explicitly opted in.
+ * Optional PostgREST catalogue fallback.
  *
- * FastAPI is the only production source of truth for the programme index.
- * Direct `v_programs_full` reads used a different mapper, a guessed total
- * (`offset + length`), and a 1.2s timeout that raced the real API. Those
- * two paths could disagree on the same page. Re-enable PostgREST only as a
- * break-glass when FastAPI is down AND this flag is `1`.
+ * In production serverless setups without a separate FastAPI container (FASTAPI_URL),
+ * direct Supabase PostgREST is the primary production store.
+ * Can be explicitly disabled with ALLOW_CATALOGUE_POSTGREST=0 or enabled with 1.
  */
 export function allowCataloguePostgrest(): boolean {
-  return process.env.ALLOW_CATALOGUE_POSTGREST === "1";
+  if (process.env.ALLOW_CATALOGUE_POSTGREST === "0") return false;
+  if (process.env.ALLOW_CATALOGUE_POSTGREST === "1") return true;
+  return !getBackendUrl() || process.env.NODE_ENV !== "production";
 }
 
 /** Headers the BFF must copy onto FastAPI so the session JWT survives the hop. */

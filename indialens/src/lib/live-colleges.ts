@@ -1,6 +1,6 @@
 import { MOCK_DATA, type CollegeDegreeRecord, finiteOrNull, compareNullableAsc, compareNullableDesc } from "./mock-data";
 import { allowCataloguePostgrest, allowMockFallback, fetchBackend } from "./backend";
-import { fetchSupabaseRest, mapSupabaseRowToRecord, type SupabaseProgramRow } from "./supabase";
+import { fetchSupabaseRest, fetchSupabaseRestWithCount, mapSupabaseRowToRecord, type SupabaseProgramRow } from "./supabase";
 
 const SORT_MAP: Record<string, string> = {
   compositeScore: "composite_score",
@@ -116,16 +116,17 @@ async function fetchListFromPostgrest(query: CollegeQueryParams = {}): Promise<C
   supabaseParams.set("limit", String(query.per_page ?? 20));
   supabaseParams.set("offset", String(((query.page ?? 1) - 1) * (query.per_page ?? 20)));
 
-  const rows = await fetchSupabaseRest<SupabaseProgramRow[]>(`v_programs_full?${supabaseParams}`, {
-    timeoutMs: 1200,
+  const result = await fetchSupabaseRestWithCount<SupabaseProgramRow[]>(`v_programs_full?${supabaseParams}`, {
+    timeoutMs: 4000,
   });
+  const rows = result.data;
   if (!rows || !Array.isArray(rows) || rows.length === 0) return null;
 
   const perPage = query.per_page ?? 20;
   const offset = ((query.page ?? 1) - 1) * perPage;
   return {
     data: rows.map(mapSupabaseRowToRecord),
-    total: offset + rows.length,
+    total: result.count ?? (offset + rows.length),
     source: "database",
   };
 }

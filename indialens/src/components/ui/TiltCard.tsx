@@ -1,9 +1,9 @@
 "use client";
 
 import React, { useRef, useState, useCallback } from "react";
-import { motion, useSpring, useTransform } from "framer-motion";
+import { motion, useSpring, useTransform, type HTMLMotionProps } from "framer-motion";
 
-interface TiltCardProps extends React.HTMLAttributes<HTMLDivElement> {
+interface TiltCardProps extends HTMLMotionProps<"div"> {
   children: React.ReactNode;
   className?: string;
   maxTilt?: number; // max tilt degrees (default 7)
