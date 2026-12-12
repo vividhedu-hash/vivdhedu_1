@@ -95,8 +95,8 @@ export function FeedbackForm({ defaultCollegeDegreeId, onSuccess }: FeedbackForm
         }}
       >
         <div style={{ color: "#22C55E", fontSize: 24, marginBottom: 8 }}>✓</div>
-        <p style={{ color: "#F0F0F5", fontWeight: 600 }}>Feedback submitted</p>
-        <p style={{ color: "#8B8BA7", fontSize: 13, marginTop: 4 }}>
+        <p style={{ color: "var(--text-primary)", fontWeight: 600 }}>Feedback submitted</p>
+        <p style={{ color: "var(--text-secondary)", fontSize: 13, marginTop: 4 }}>
           Your correction has been queued for review by our data team.
         </p>
         <button
@@ -132,7 +132,7 @@ export function FeedbackForm({ defaultCollegeDegreeId, onSuccess }: FeedbackForm
           <select {...register("fieldName")} className="form-input form-select">
             <option value="">Select field...</option>
             {FIELD_OPTIONS.map((f) => (
-              <option key={f} value={f} style={{ background: "#13131A" }}>
+              <option key={f} value={f} style={{ background: "var(--bg-elevated)", color: "var(--text-primary)" }}>
                 {f}
               </option>
             ))}

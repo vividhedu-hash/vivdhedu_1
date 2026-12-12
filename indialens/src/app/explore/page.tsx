@@ -258,8 +258,11 @@ export default function ExplorePage() {
             variant="primary"
             className="btn-accent px-5 py-2.5 text-[13px] font-semibold rounded-full inline-flex items-center gap-2"
           />
+          <Link href="/universities" className="btn-secondary rounded-full px-5 py-2.5 text-[13px]">
+            Explore Universities
+          </Link>
           <Link href="/analyze" className="btn-secondary rounded-full px-5 py-2.5 text-[13px]">
-            Analyze a specific degree
+            ROI Calculator
           </Link>
           <Link href="/compare" className="btn-ghost text-[13px]">
             Side-by-side compare →
@@ -268,14 +271,14 @@ export default function ExplorePage() {
       </div>
 
       {/* Sticky filter bar */}
-      <div className="sticky top-[56px] z-10 bg-bg/95 backdrop-blur-xl border-y border-line/10 py-3.5">
+      <div className="sticky top-16 z-10 bg-bg/95 backdrop-blur-xl border-y border-line/10 py-3.5">
         <div className="container-xl space-y-3">
           <div className="flex flex-wrap md:flex-nowrap items-center gap-3">
-            <div className="relative flex-1 min-w-[200px]">
+            <div className="relative flex-1 min-w-[260px]">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-3" size={15} />
               <input
                 type="text"
-                placeholder="Search colleges, degrees, or cities…"
+                placeholder="Search colleges, degrees, cities..."
                 className="form-input pl-9 text-[13px]"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}

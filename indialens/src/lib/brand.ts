@@ -25,9 +25,9 @@ export const BRAND = {
   /** Short form for tight spaces. */
   shortName: "VividhEdu",
   /** What the product does, one line. */
-  tagline: "Price the degree as an asset.",
+  tagline: "Discover the right course. Compare your options. Build your future.",
   /** Longer positioning line used in metadata. */
-  descriptor: "Student decision operating system for India",
+  descriptor: "Education Marketplace, University Discovery & Career Guidance",
   /** Where legal notices and support requests go. */
   supportEmail: process.env.NEXT_PUBLIC_SUPPORT_EMAIL || "support@vividhedu.com",
   /** Privacy / data-deletion requests go here, per the DPDP grievance route. */

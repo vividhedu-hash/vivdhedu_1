@@ -1,68 +1,63 @@
 /**
- * Brand positioning — keep copy in one place so landing, metadata,
- * methodology, and footer do not drift back into generic “college ROI” language.
- *
- * Competitive fact (2026): NIRF, Shiksha/CollegeDunia-class aggregators, and
- * browser ROI calculators all treat the *college* as the unit of analysis and
- * a *median package* as the outcome. VividhEdu treats the *student × program*
- * as an asset with a return distribution and a risk surface.
+ * Brand positioning — shared copy constants so landing pages, metadata,
+ * tool hubs, and footers present a cohesive education marketplace voice.
  */
 
 export const POSITIONING = {
   product: "VividhEdu",
-  uspName: "Student-Priced ROI",
-  tagline: "Rankings measure institutions. VividhEdu measures the student.",
-  headlineLead: "Stop buying a rank.",
-  headlineAccent: "Price the degree as an asset.",
-  dek: "The same IIT CSE is a different investment for a ₹4L budget and a high-autonomy temperament than for a ₹25L loan and a stability-first family. We score the student–program pair: 20-year NPV, P10 downside, AI-occupation risk, and psychometric fit.",
+  uspName: "Intelligent Education Marketplace",
+  tagline: "Discover the right course. Compare your options. Build your future.",
+  headlineLead: "Find the right course.",
+  headlineAccent: "Build the future you want.",
+  dek: "Explore universities, compare courses, discover career opportunities and find an education pathway that actually fits your ambitions.",
   oneSentence:
-    "India’s first college engine that prices a degree as a personal asset — not a NIRF reprint, not a brochure median, not a calculator you have to feed a salary.",
+    "An intelligent education marketplace that brings together course discovery, institutional profiles, personalised recommendations, career pathways and transparent comparison tools.",
   analog:
-    "What Chetty’s mobility report cards and the U.S. College Scorecard did for American higher ed: change the unit of analysis. We do that for Indian admissions, then add fit and tail risk.",
+    "Course discovery first, institutional transparency second, and personalised analytical decision tools working underneath to back every step.",
 } as const;
 
 export const USP_PILLARS = [
   {
-    id: "unit",
-    title: "Student is the unit",
-    body: "Marks, budget, loan appetite, and an adaptive psychometric (CAT-style) diagnostic. Rankings assume every applicant is the same buyer.",
+    id: "discovery",
+    title: "Smarter Course Discovery",
+    body: "Browse undergraduate, postgraduate, online degrees, certifications, and executive courses filtered by budget, duration, mode, and specialisation.",
   },
   {
-    id: "distribution",
-    title: "Distribution, not the median",
-    body: "P10 / P50 / P90 salary paths and payback under base, AI-shock, and recession cases. Brochure “average package” is a marketing statistic.",
+    id: "comparison",
+    title: "Transparent Comparisons",
+    body: "Evaluate fees, curriculum structures, eligibility criteria, institutional credentials, and verified outcomes side by side.",
   },
   {
-    id: "risk",
-    title: "Occupation risk is priced in",
-    body: "Oxford O*NET automation probabilities, crosswalked to Indian roles, sit inside the score — not a blog sidebar.",
+    id: "intelligence",
+    title: "Personalised Career & ROI Guidance",
+    body: "Connect your academic profile and career goals with proprietary career-matching, affordability checks, and AI-era industry insights.",
   },
 ] as const;
 
 export const COMPETITIVE_CONTRAST = [
   {
-    dimension: "Unit of analysis",
-    others: "The college (NIRF rank, NAAC, brand)",
-    us: "The student × program pair",
+    dimension: "Starting point",
+    others: "Brochure-first listings or paid ranking placements",
+    us: "Course and career discovery tailored to your goals, eligibility, and budget",
   },
   {
-    dimension: "Outcome shown",
-    others: "Highest / average package, or a payback you typed in",
-    us: "20-year NPV with P10 downside and scenario stress",
+    dimension: "Fee & outcome clarity",
+    others: "Selective highlights and unverified placement averages",
+    us: "Full tuition structure, financing estimates, and verified outcome bounds where measured",
   },
   {
     dimension: "Personalisation",
-    others: "Filter by city, fees, exam",
-    us: "Fit vectors: upside, stability, value, autonomy / WLB",
+    others: "Static filters by city or exam only",
+    us: "Adaptive Career Finder, Skill Gap Matcher, and side-by-side comparison workspace",
   },
   {
-    dimension: "Risk",
-    others: "Omitted, or a qualitative “AI will change jobs” note",
-    us: "Automation + cyclicality inside the composite, not after it",
+    dimension: "Future readiness",
+    others: "Generic articles about changing industries",
+    us: "Role-level AI career resilience and skill pathway context linked directly to courses",
   },
   {
-    dimension: "Counterfactual",
-    others: "Side-by-side brochure rows",
-    us: "What you give up by not picking the other program",
+    dimension: "Next steps",
+    others: "Opaque lead forms or dead-end calculators",
+    us: "Transparent enquiry and advisor support tailored to the courses on your shortlist",
   },
 ] as const;

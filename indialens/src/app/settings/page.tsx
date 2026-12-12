@@ -207,7 +207,7 @@ export default function SettingsPage() {
           </aside>
 
           {/* Main Settings Panel */}
-          <main className="space-y-8 min-w-0">
+          <div className="space-y-8 min-w-0">
             {/* ── 1. APPEARANCE & THEME TAB ── */}
             {activeTab === "appearance" && (
               <div className="space-y-6">
@@ -784,7 +784,7 @@ export default function SettingsPage() {
                 </section>
               </div>
             )}
-          </main>
+          </div>
         </div>
       </div>
     </div>

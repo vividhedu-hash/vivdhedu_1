@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 export default function CookiesPage() {
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text-primary)]">
-      <main className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
+      <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
         <p className="kicker-web">Last updated {LAST_UPDATED}</p>
         <h1 className="mt-3 text-[clamp(1.8rem,3.5vw,2.8rem)] font-bold tracking-tight">
           Cookies and session handles
@@ -145,7 +145,7 @@ export default function CookiesPage() {
             .
           </p>
         </section>
-      </main>
+      </div>
     </div>
   );
 }

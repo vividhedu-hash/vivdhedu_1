@@ -112,15 +112,15 @@ async function fetchListFromPostgrest(query: CollegeQueryParams = {}): Promise<C
     );
   }
   const sortCol = query.sort_by === "financialRoiPct" ? "financial_roi_pct" : "composite_score";
-  supabaseParams.set("order", `${sortCol}.${query.sort_dir === "asc" ? "asc" : "desc"}`);
+  supabaseParams.set("order", `${sortCol}.${query.sort_dir === "asc" ? "asc" : "desc"}.nullslast`);
   supabaseParams.set("limit", String(query.per_page ?? 20));
   supabaseParams.set("offset", String(((query.page ?? 1) - 1) * (query.per_page ?? 20)));
 
   const result = await fetchSupabaseRestWithCount<SupabaseProgramRow[]>(`v_programs_full?${supabaseParams}`, {
-    timeoutMs: 4000,
+    timeoutMs: 8000,
   });
   const rows = result.data;
-  if (!rows || !Array.isArray(rows) || rows.length === 0) return null;
+  if (!rows || !Array.isArray(rows)) return null;
 
   const perPage = query.per_page ?? 20;
   const offset = ((query.page ?? 1) - 1) * perPage;

@@ -1,6 +1,7 @@
 import { randomBytes } from "crypto";
 import { NextResponse } from "next/server";
 import { fetchBackend, proxyRequestHeaders } from "../../../../lib/backend";
+import { handleServerlessV2 } from "../../../../lib/serverless-v2-dispatch";
 
 export const dynamic = "force-dynamic";
 
@@ -399,6 +400,9 @@ async function proxy(request: Request, path: string[], method: string) {
   if (subpath === "health") {
     return NextResponse.json({ status: "healthy", runtime: "vercel-serverless", v2: true });
   }
+
+  const serverlessHandled = await handleServerlessV2(subpath, method, url, body);
+  if (serverlessHandled) return serverlessHandled;
 
   // Previously any unmatched path returned 200 `{status: "ok"}`, so a frontend
   // bug or a typo'd endpoint looked like a working backend. Fail explicitly.

@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `Pricing — Free During Launch | ${BRAND.name}`,
     description:
-      "No card, no cap, no expiry. Join the waitlist for launch pricing when paid tiers open.",
+      "Browse courses, universities, comparisons and guidance freely with no card or sign-up required. Optional pricing updates available below.",
     url: `${APP_URL}/pricing`,
     images: [
       {

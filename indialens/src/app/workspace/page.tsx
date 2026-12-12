@@ -39,6 +39,7 @@ import { BRAND } from "@/lib/brand";
 import { fetchOwnedReports, fetchStoredProfile, type ReportLink } from "@/lib/profile-store";
 import { getStoredReportToken } from "@/lib/session-policy";
 import { usePersonMemory } from "@/lib/person-memory-context";
+import { WorkspaceSavedShortlist } from "@/components/WorkspaceSavedShortlist";
 import { InteractiveActuarialCockpit } from "@/components/actuarial/InteractiveActuarialCockpit";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 
@@ -548,8 +549,8 @@ function WorkspaceView() {
       </aside>
 
       {/* ── MAIN ── */}
-      <main className="flex-1 flex flex-col min-w-0">
-        <header className="h-14 bg-elevated border-b border-line/10 px-6 flex items-center justify-between sticky top-0 z-20">
+      <div className="flex-1 flex flex-col min-w-0">
+        <div className="h-14 bg-elevated border-b border-line/10 px-6 flex items-center justify-between">
           <div className="flex items-center gap-2 text-xs">
             <span className="font-semibold text-ink">Workspace</span>
             <span className="text-ink-3">/</span>
@@ -582,11 +583,12 @@ function WorkspaceView() {
               Save &amp; exit
             </button>
           </div>
-        </header>
+        </div>
 
         <div className="p-6 max-w-7xl w-full mx-auto">
           <div className="grid grid-cols-1 xl:grid-cols-3 gap-6 items-start">
             <div className="xl:col-span-2 space-y-6">
+              <WorkspaceSavedShortlist />
               {/* ── OVERVIEW ── */}
               {activeNav === "overview" && (
                 <>
@@ -1167,7 +1169,7 @@ function WorkspaceView() {
             </div>
           </div>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

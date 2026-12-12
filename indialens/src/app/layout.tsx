@@ -12,18 +12,18 @@ export const metadata: Metadata = {
     template: `%s | ${BRAND.name}`,
   },
   description:
-    "India's student decision operating system. Treats a degree as a multi-decade capital asset: 20-year NPV, Monte Carlo debt stress testing, 3PL IRT psychometrics, and AI displacement surfaces. Priced per student, not per institution.",
+    "Discover the right course, compare universities, explore career pathways and make confident education decisions with VividhEdu's intelligent marketplace.",
   keywords: [
-    "education ROI India",
-    "college NPV calculator",
-    "AI resilience score",
-    "degree downside risk",
-    "NIRF alternative",
-    "actuarial career intelligence",
-    "student priced ROI",
-    "IIT MBA ROI India",
-    "AI job automation risk",
-    "college admissions intelligence India",
+    "online courses India",
+    "online MBA India",
+    "compare universities India",
+    "education marketplace",
+    "degree comparison",
+    "career finder",
+    "ROI calculator India",
+    "education loan calculator",
+    "AI career resilience",
+    "university admissions guidance",
   ],
   applicationName: BRAND.name,
   openGraph: {
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${BRAND.name} — ${BRAND.tagline}`,
     description:
-      "Price the degree as an asset. 20-year NPV, Monte Carlo debt stress testing, and AI displacement scoring for Indian students.",
+      "Explore universities, compare courses, discover career opportunities and find an education pathway that actually fits your ambitions.",
   },
   robots: {
     index: true,

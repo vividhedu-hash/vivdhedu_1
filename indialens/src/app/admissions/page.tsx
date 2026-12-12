@@ -165,7 +165,7 @@ export default function AdmissionsPage() {
         />
       </div>
 
-      <main className="container-xl pb-16 space-y-8">
+      <div className="container-xl pb-16 space-y-8">
         {/* Clean Interactive Predictor Panel */}
         <form
           className="panel panel-pad space-y-6"
@@ -487,7 +487,7 @@ export default function AdmissionsPage() {
             );
           })}
         </div>
-      </main>
+      </div>
     </div>
   );
 }

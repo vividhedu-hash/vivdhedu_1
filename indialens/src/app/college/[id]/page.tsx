@@ -175,18 +175,33 @@ export default function CollegeDetailPage() {
       />
 
       <div className="container-xl page-header">
-        <nav aria-label="Breadcrumb" className="mb-7 flex flex-wrap items-center gap-2">
-          <Link
-            href="/explore"
-            className="inline-flex items-center gap-1.5 text-[13px] t-muted transition-colors hover:t-text"
-          >
-            <ArrowLeft size={13} aria-hidden="true" />
-            Programme index
-          </Link>
-          <ChevronRight size={12} className="t-faint" aria-hidden="true" />
-          <span className="text-[13px] t-muted">{college.shortName}</span>
-          <ChevronRight size={12} className="t-faint" aria-hidden="true" />
-          <span className="text-[13px] font-semibold t-text">{degree.shortName}</span>
+        <nav aria-label="Breadcrumb" className="mb-7 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <Link
+              href="/explore"
+              className="inline-flex items-center gap-1.5 text-[13px] t-muted transition-colors hover:t-text"
+            >
+              <ArrowLeft size={13} aria-hidden="true" />
+              Programme index
+            </Link>
+            <ChevronRight size={12} className="t-faint" aria-hidden="true" />
+            <Link
+              href={`/universities/${encodeURIComponent(college.id)}`}
+              className="text-[13px] t-muted hover:t-accent hover:underline"
+            >
+              {college.shortName}
+            </Link>
+            <ChevronRight size={12} className="t-faint" aria-hidden="true" />
+            <span className="text-[13px] font-semibold t-text">{degree.shortName}</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <Link
+              href={`/courses/${encodeURIComponent(record.id)}`}
+              className="btn-secondary text-xs px-3.5 py-1.5"
+            >
+              View Course Marketplace Page →
+            </Link>
+          </div>
         </nav>
 
         <div className="panel panel-pad-lg">

@@ -149,7 +149,7 @@ const WEIGHT_LABELS: Record<string, string> = {
 };
 
 export const OnboardWizard: React.FC<OnboardWizardProps> = ({ onComplete }) => {
-  const { user } = useAuth();
+  const { user, setIsAuthModalOpen } = useAuth();
 
   // step 0 = Screen 01 (Welcome)
   // step 1 = Screen 02 (Identity)
@@ -727,9 +727,13 @@ export const OnboardWizard: React.FC<OnboardWizardProps> = ({ onComplete }) => {
                 ) : (
                   <>
                     You are not signed in, so this stays on this device.{" "}
-                    <Link href="/onboard" className="underline underline-offset-2">
+                    <button
+                      type="button"
+                      onClick={() => setIsAuthModalOpen(true)}
+                      className="underline underline-offset-2 font-semibold t-text cursor-pointer"
+                    >
                       Sign in
-                    </Link>{" "}
+                    </button>{" "}
                     to keep your profile between visits.
                   </>
                 )}

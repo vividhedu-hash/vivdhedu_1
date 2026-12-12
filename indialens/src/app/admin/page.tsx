@@ -88,10 +88,10 @@ function AdminKeyGate({ onLogin }: { onLogin: (key: string) => void }) {
               <Lock size={18} />
             </div>
             <div>
-              <h1 className="font-display font-bold" style={{ fontSize: 20, color: "#F0F0F5" }}>
+              <h1 className="font-display font-bold" style={{ fontSize: 20, color: "var(--text-primary)" }}>
                 Admin Panel
               </h1>
-              <p style={{ fontSize: 12, color: "#4A4A6A" }}>Educator & Researcher Access</p>
+              <p style={{ fontSize: 12, color: "var(--text-tertiary)" }}>Educator & Researcher Access</p>
             </div>
           </div>
 
@@ -106,8 +106,8 @@ function AdminKeyGate({ onLogin }: { onLogin: (key: string) => void }) {
                 onChange={(e) => { setKey(e.target.value); setError(""); }}
               />
               {error && <p style={{ fontSize: 12, color: "#EF4444", marginTop: 4 }}>{error}</p>}
-              <p style={{ fontSize: 11, color: "#4A4A6A", marginTop: 6 }}>
-                Set via <code style={{ color: "#8B8BA7" }}>API_KEY_ADMIN</code> in backend .env
+              <p style={{ fontSize: 11, color: "var(--text-tertiary)", marginTop: 6 }}>
+                Set via <code style={{ color: "var(--text-secondary)" }}>API_KEY_ADMIN</code> in backend .env
               </p>
             </div>
             <button type="submit" disabled={isChecking} className="btn-primary w-full justify-center">
@@ -116,7 +116,7 @@ function AdminKeyGate({ onLogin }: { onLogin: (key: string) => void }) {
             </button>
           </form>
 
-          <p style={{ fontSize: 11, color: "#4A4A6A", textAlign: "center", marginTop: 16 }}>
+          <p style={{ fontSize: 11, color: "var(--text-tertiary)", textAlign: "center", marginTop: 16 }}>
             Access restricted to verified educators, researchers, and platform administrators.
           </p>
         </div>
@@ -220,12 +220,12 @@ function AdminPanel() {
               <Shield size={16} style={{ color: "#4F6EF7" }} />
               <h1
                 className="font-display font-bold"
-                style={{ fontSize: 24, color: "#F0F0F5" }}
+                style={{ fontSize: 24, color: "var(--text-primary)" }}
               >
                 Admin Panel
               </h1>
             </div>
-            <p style={{ fontSize: 13, color: "#8B8BA7" }}>
+            <p style={{ fontSize: 13, color: "var(--text-secondary)" }}>
               Model v1.0-seed · {anomalies.filter((a) => a.status === "pending").length} anomalies pending
             </p>
           </div>
@@ -252,7 +252,7 @@ function AdminPanel() {
         {/* Tabs */}
         <div
           className="flex gap-1 mb-8 overflow-x-auto"
-          style={{ borderBottom: "1px solid #1E1E2E", paddingBottom: 0 }}
+          style={{ borderBottom: "1px solid var(--border)", paddingBottom: 0 }}
         >
           {TABS.map((tab) => (
             <button
@@ -266,7 +266,7 @@ function AdminPanel() {
                 background: "none",
                 border: "none",
                 borderBottom: `2px solid ${activeTab === tab.id ? "#4F6EF7" : "transparent"}`,
-                color: activeTab === tab.id ? "#4F6EF7" : "#8B8BA7",
+                color: activeTab === tab.id ? "#4F6EF7" : "var(--text-secondary)",
                 fontSize: 13,
                 fontWeight: activeTab === tab.id ? 600 : 500,
                 cursor: "pointer",
@@ -303,10 +303,10 @@ function AdminPanel() {
                 { label: "Model Version", value: "v1.0-seed", color: "#4F6EF7" },
                 { label: "Pending Anomalies", value: "7", color: "#F59E0B" },
                 { label: "Feedback Items", value: "12", color: "#22C55E" },
-                { label: "Last Scrape", value: "3h ago", color: "#8B8BA7" },
+                { label: "Last Scrape", value: "3h ago", color: "var(--text-secondary)" },
               ].map((stat) => (
                 <div key={stat.label} className="glass-card p-5">
-                  <p style={{ fontSize: 11, color: "#4A4A6A", marginBottom: 8, textTransform: "uppercase", letterSpacing: "0.06em" }}>
+                  <p style={{ fontSize: 11, color: "var(--text-tertiary)", marginBottom: 8, textTransform: "uppercase", letterSpacing: "0.06em" }}>
                     {stat.label}
                   </p>
                   <p className="font-mono font-bold" style={{ fontSize: 20, color: stat.color }}>
@@ -318,7 +318,7 @@ function AdminPanel() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="glass-card p-6">
-                <h3 className="font-display font-semibold mb-4" style={{ fontSize: 16, color: "#F0F0F5" }}>
+                <h3 className="font-display font-semibold mb-4" style={{ fontSize: 16, color: "var(--text-primary)" }}>
                   Recent Scrape Runs
                 </h3>
                 {[
@@ -330,7 +330,7 @@ function AdminPanel() {
                   <div
                     key={run.source}
                     className="flex items-center justify-between py-2"
-                    style={{ borderBottom: "1px solid #1E1E2E" }}
+                    style={{ borderBottom: "1px solid var(--border)" }}
                   >
                     <div className="flex items-center gap-2">
                       <span
@@ -342,13 +342,13 @@ function AdminPanel() {
                           display: "inline-block",
                         }}
                       />
-                      <span style={{ fontSize: 13, color: "#F0F0F5" }}>{run.source}</span>
+                      <span style={{ fontSize: 13, color: "var(--text-primary)" }}>{run.source}</span>
                     </div>
                     <div className="text-right">
-                      <span className="font-mono text-xs" style={{ color: "#8B8BA7" }}>
+                      <span className="font-mono text-xs" style={{ color: "var(--text-secondary)" }}>
                         {run.records.toLocaleString()} records
                       </span>
-                      <span style={{ fontSize: 11, color: "#4A4A6A", marginLeft: 8 }}>
+                      <span style={{ fontSize: 11, color: "var(--text-tertiary)", marginLeft: 8 }}>
                         {run.time}
                       </span>
                     </div>
@@ -357,7 +357,7 @@ function AdminPanel() {
               </div>
 
               <div className="glass-card p-6">
-                <h3 className="font-display font-semibold mb-4" style={{ fontSize: 16, color: "#F0F0F5" }}>
+                <h3 className="font-display font-semibold mb-4" style={{ fontSize: 16, color: "var(--text-primary)" }}>
                   Model Performance
                 </h3>
                 <div className="space-y-3">
@@ -368,15 +368,15 @@ function AdminPanel() {
                     { metric: "College Matcher Recall@5", value: "0.87", trend: "↓ improved" },
                   ].map((m) => (
                     <div key={m.metric} className="flex items-center justify-between">
-                      <span style={{ fontSize: 13, color: "#8B8BA7" }}>{m.metric}</span>
+                      <span style={{ fontSize: 13, color: "var(--text-secondary)" }}>{m.metric}</span>
                       <div className="flex items-center gap-2">
-                        <span className="font-mono font-bold" style={{ fontSize: 14, color: "#F0F0F5" }}>
+                        <span className="font-mono font-bold" style={{ fontSize: 14, color: "var(--text-primary)" }}>
                           {m.value}
                         </span>
                         <span
                           style={{
                             fontSize: 10,
-                            color: m.trend.includes("improved") ? "#22C55E" : m.trend.includes("worsened") ? "#EF4444" : "#8B8BA7",
+                            color: m.trend.includes("improved") ? "#22C55E" : m.trend.includes("worsened") ? "#EF4444" : "var(--text-secondary)",
                           }}
                         >
                           {m.trend}
@@ -394,21 +394,21 @@ function AdminPanel() {
         {activeTab === "anomalies" && (
           <div>
             <div className="flex items-center justify-between mb-4">
-              <h2 className="font-display font-semibold" style={{ fontSize: 20, color: "#F0F0F5" }}>
+              <h2 className="font-display font-semibold" style={{ fontSize: 20, color: "var(--text-primary)" }}>
                 Anomaly Review Queue
               </h2>
-              <p style={{ fontSize: 13, color: "#8B8BA7" }}>
+              <p style={{ fontSize: 13, color: "var(--text-secondary)" }}>
                 {anomalies.filter((a) => a.status === "pending").length} pending review
               </p>
             </div>
-            <p style={{ fontSize: 13, color: "#8B8BA7", marginBottom: 16 }}>
+            <p style={{ fontSize: 13, color: "var(--text-secondary)", marginBottom: 16 }}>
               Data points flagged by the pipeline with &gt;40% delta from prior week scrape.
               Human review required before these values update the model.
             </p>
             <div className="space-y-3">
               {anomalies.map((anomaly) => (
                 <div key={anomaly.id}>
-                  <p style={{ fontSize: 12, color: "#4A4A6A", marginBottom: 6 }}>
+                  <p style={{ fontSize: 12, color: "var(--text-tertiary)", marginBottom: 6 }}>
                     {anomaly.college_name || "Program"} ({anomaly.degree_name || "Degree"})
                   </p>
                   <AnomalyFlag
@@ -430,10 +430,10 @@ function AdminPanel() {
         {activeTab === "feedback" && (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             <div>
-              <h2 className="font-display font-semibold mb-2" style={{ fontSize: 20, color: "#F0F0F5" }}>
+              <h2 className="font-display font-semibold mb-2" style={{ fontSize: 20, color: "var(--text-primary)" }}>
                 Submit a Data Correction
               </h2>
-              <p style={{ fontSize: 13, color: "#8B8BA7", marginBottom: 20 }}>
+              <p style={{ fontSize: 13, color: "var(--text-secondary)", marginBottom: 20 }}>
                 Corrections are reviewed, source-verified, and used as training signal corrections
                 at the next retraining cycle. Claude adjudicates conflicts between model outputs and
                 educator corrections based on evidence quality.
@@ -441,7 +441,7 @@ function AdminPanel() {
               <FeedbackForm />
             </div>
             <div>
-              <h3 className="font-display font-semibold mb-4" style={{ fontSize: 18, color: "#F0F0F5" }}>
+              <h3 className="font-display font-semibold mb-4" style={{ fontSize: 18, color: "var(--text-primary)" }}>
                 Recent Corrections
               </h3>
               {[
@@ -465,13 +465,13 @@ function AdminPanel() {
                 <div key={item.id} className="glass-card p-4 mb-3">
                   <div className="flex items-start justify-between">
                     <div>
-                      <p style={{ fontSize: 13, fontWeight: 600, color: "#F0F0F5" }}>
+                      <p style={{ fontSize: 13, fontWeight: 600, color: "var(--text-primary)" }}>
                         {item.college}
                       </p>
-                      <p style={{ fontSize: 12, color: "#8B8BA7" }}>
+                      <p style={{ fontSize: 12, color: "var(--text-secondary)" }}>
                         Field: <span className="font-mono">{item.field}</span>
                       </p>
-                      <p style={{ fontSize: 11, color: "#4A4A6A", marginTop: 4 }}>
+                      <p style={{ fontSize: 11, color: "var(--text-tertiary)", marginTop: 4 }}>
                         By {item.submitter} · {item.submittedAt}
                       </p>
                     </div>
@@ -491,7 +491,7 @@ function AdminPanel() {
         {/* Scrape History */}
         {activeTab === "scrapes" && (
           <div>
-            <h2 className="font-display font-semibold mb-4" style={{ fontSize: 20, color: "#F0F0F5" }}>
+            <h2 className="font-display font-semibold mb-4" style={{ fontSize: 20, color: "var(--text-primary)" }}>
               Scrape Run History
             </h2>
             <div className="glass-card overflow-hidden">
@@ -517,22 +517,22 @@ function AdminPanel() {
                   ].map((run, i) => (
                     <tr key={i}>
                       <td>
-                        <span style={{ fontWeight: 600, fontSize: 13, color: "#F0F0F5" }}>{run.source}</span>
+                        <span style={{ fontWeight: 600, fontSize: 13, color: "var(--text-primary)" }}>{run.source}</span>
                       </td>
                       <td>
-                        <span className="font-mono text-xs" style={{ color: "#8B8BA7" }}>{run.started}</span>
+                        <span className="font-mono text-xs" style={{ color: "var(--text-secondary)" }}>{run.started}</span>
                       </td>
                       <td>
-                        <span className="font-mono text-xs" style={{ color: "#8B8BA7" }}>{run.dur}</span>
+                        <span className="font-mono text-xs" style={{ color: "var(--text-secondary)" }}>{run.dur}</span>
                       </td>
                       <td>
-                        <span className="font-mono text-sm" style={{ color: "#F0F0F5" }}>{run.scraped.toLocaleString()}</span>
+                        <span className="font-mono text-sm" style={{ color: "var(--text-primary)" }}>{run.scraped.toLocaleString()}</span>
                       </td>
                       <td>
                         <span className="font-mono text-sm" style={{ color: "#22C55E" }}>{run.updated}</span>
                       </td>
                       <td>
-                        <span className="font-mono text-sm" style={{ color: run.flagged > 0 ? "#F59E0B" : "#4A4A6A" }}>
+                        <span className="font-mono text-sm" style={{ color: run.flagged > 0 ? "#F59E0B" : "var(--text-tertiary)" }}>
                           {run.flagged}
                         </span>
                       </td>
@@ -555,7 +555,7 @@ function AdminPanel() {
         {/* Model Versions */}
         {activeTab === "models" && (
           <div>
-            <h2 className="font-display font-semibold mb-4" style={{ fontSize: 20, color: "#F0F0F5" }}>
+            <h2 className="font-display font-semibold mb-4" style={{ fontSize: 20, color: "var(--text-primary)" }}>
               Model Version History
             </h2>
             <div className="space-y-4">
@@ -564,27 +564,27 @@ function AdminPanel() {
                   key={v.version}
                   className="glass-card p-6"
                   style={{
-                    borderLeft: v.isLive ? "3px solid #22C55E" : "3px solid #1E1E2E",
+                    borderLeft: v.isLive ? "3px solid #22C55E" : "3px solid var(--border)",
                   }}
                 >
                   <div className="flex items-start justify-between">
                     <div>
                       <div className="flex items-center gap-3 mb-2">
-                        <span className="font-mono font-bold" style={{ fontSize: 18, color: "#F0F0F5" }}>
+                        <span className="font-mono font-bold" style={{ fontSize: 18, color: "var(--text-primary)" }}>
                           {v.version}
                         </span>
                         {v.isLive && <span className="badge badge-green">LIVE</span>}
                       </div>
-                      <p style={{ fontSize: 13, color: "#8B8BA7" }}>
+                      <p style={{ fontSize: 13, color: "var(--text-secondary)" }}>
                         Trained: {v.trainedAt}
                       </p>
-                      <p style={{ fontSize: 13, color: "#4A4A6A", marginTop: 4 }}>
+                      <p style={{ fontSize: 13, color: "var(--text-tertiary)", marginTop: 4 }}>
                         Trigger: {v.trigger}
                       </p>
                     </div>
                     <div className="text-right">
-                      <p style={{ fontSize: 11, color: "#4A4A6A" }}>Performance metrics</p>
-                      <p className="font-mono text-sm mt-1" style={{ color: "#8B8BA7" }}>
+                      <p style={{ fontSize: 11, color: "var(--text-tertiary)" }}>Performance metrics</p>
+                      <p className="font-mono text-sm mt-1" style={{ color: "var(--text-secondary)" }}>
                         MSE: {v.metrics.mse} · R²: {v.metrics.r2}
                       </p>
                     </div>

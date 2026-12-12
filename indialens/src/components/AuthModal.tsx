@@ -127,6 +127,11 @@ export function AuthModal() {
         // mid-sign-in.
         onClick={(e) => e.stopPropagation()}
         className="t-elevated t-border t-shadow-lg relative w-full max-w-md rounded-2xl border p-6 t-text"
+        style={{
+          backgroundColor: "var(--bg-elevated)",
+          borderColor: "var(--border)",
+          boxShadow: "var(--shadow-lg)",
+        }}
       >
         {/* Close Button */}
         <button
@@ -268,7 +273,7 @@ export function AuthModal() {
             </label>
             <div className="relative">
               <Mail
-                className="t-faint absolute left-3 top-1/2 -translate-y-1/2"
+                className="t-faint pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2"
                 size={14}
                 aria-hidden="true"
               />
@@ -284,7 +289,8 @@ export function AuthModal() {
                 placeholder="student@college.edu or name@gmail.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="form-input pl-9 text-[13px]"
+                className="form-input text-[13px]"
+                style={{ paddingLeft: "2.5rem" }}
               />
             </div>
             <p id="auth-email-hint" className="mt-1.5 text-[11px] t-faint">

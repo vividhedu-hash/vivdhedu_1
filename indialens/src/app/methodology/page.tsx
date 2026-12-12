@@ -111,11 +111,10 @@ export default function MethodologyPage() {
                       1. Student-Priced Net Present Value (NPV)
                     </h2>
                     <p className="body-p mt-3 prose-measure">
-                      We price a degree as a capital asset under risk. Rather than relying on
-                      unverified institution marketing averages, VividhEdu models the expected
-                      lifecycle cash flows across a 20-year horizon, discounting by family cost
-                      of capital and factoring in compulsory debt service under prevailing RBI
-                      lending benchmarks.
+                      Our analytical engine models expected lifecycle cash flows across a 20-year
+                      horizon underneath our course and university marketplace — discounting by
+                      family cost of capital and factoring in education loan service under prevailing
+                      RBI lending benchmarks rather than relying on marketing averages.
                     </p>
 
                     <div className="mt-5">

@@ -379,24 +379,24 @@ export function AdaptiveDiagnosticEngine() {
             </span>
             <span className="text-xs text-slate-500 font-medium">Personalized for your profile</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-black text-slate-950 tracking-tight font-serif">
-            Price My Degree & Career
+          <h1 className="text-2xl sm:text-3xl font-black text-ink tracking-tight font-serif">
+            Calculate Your Degree ROI & Career Projection
           </h1>
         </div>
 
         {/* Confidence Meter */}
         <div className="text-left sm:text-right min-w-[200px] t-surface border t-border rounded-2xl p-3.5 shadow-2xs">
           <div className="flex items-center justify-between gap-2 mb-1.5">
-            <span className="text-xs text-slate-500 flex items-center gap-1.5 font-medium">
-              <Activity className="w-3.5 h-3.5 text-rose-600" /> Model Accuracy
+            <span className="text-xs t-secondary flex items-center gap-1.5 font-medium">
+              <Activity className="w-3.5 h-3.5 text-[var(--accent)]" /> Projection Confidence
             </span>
-            <span className="font-mono font-bold text-xs text-slate-950">
+            <span className="font-mono font-bold text-xs text-ink">
               {confidencePct}%
             </span>
           </div>
           <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
             <div
-              className="h-full bg-gradient-to-r from-rose-500 to-blue-600 rounded-full transition-all duration-300"
+              className="h-full bg-[var(--accent)] rounded-full transition-all duration-300"
               style={{ width: `${confidencePct}%` }}
             />
           </div>
@@ -407,11 +407,11 @@ export function AdaptiveDiagnosticEngine() {
       {phase === 1 && (
         <div className="t-surface border t-border rounded-3xl p-6 sm:p-10 shadow-sm">
           <div className="mb-8 pb-6 border-b t-border-subtle">
-            <h2 className="text-xl sm:text-2xl font-bold text-slate-950 mb-2 font-serif">
-              Start with the Baseline Profile
+            <h2 className="text-xl sm:text-2xl font-bold text-ink mb-2 font-serif">
+              Start with Your Academic & Career Profile
             </h2>
-            <p className="text-sm text-slate-500">
-              Takes 30 seconds. Calibrates baseline IRT difficulty parameters before dynamic scenario routing.
+            <p className="text-sm t-secondary">
+              Takes 30 seconds. Helps match your background, stream, and budget to realistic degree and career projections.
             </p>
           </div>
 

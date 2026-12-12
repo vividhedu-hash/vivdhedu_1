@@ -59,20 +59,20 @@ export function ReportSection({
             <div className="flex items-center gap-2">
               <h3
                 className="font-display font-semibold"
-                style={{ fontSize: 16, color: "#F0F0F5" }}
+                style={{ fontSize: 16, color: "var(--text-primary)" }}
               >
                 {title}
               </h3>
               {badge}
             </div>
             {subtitle && (
-              <p style={{ fontSize: 12, color: "#8B8BA7", marginTop: 2 }}>
+              <p style={{ fontSize: 12, color: "var(--text-secondary)", marginTop: 2 }}>
                 {subtitle}
               </p>
             )}
           </div>
         </div>
-        <div style={{ color: "#4A4A6A", flexShrink: 0 }}>
+        <div style={{ color: "var(--text-tertiary)", flexShrink: 0 }}>
           {open ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
         </div>
       </button>

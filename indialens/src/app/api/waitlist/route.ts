@@ -70,10 +70,36 @@ export async function POST(request: Request) {
     );
   }
 
+  const validInterests = new Set(["student", "parent", "counsellor", "institution"]);
+  const normalizedInterest =
+    typeof body.interest === "string" && validInterests.has(body.interest)
+      ? body.interest
+      : "student";
+
+  const normalizedPayload: Record<string, unknown> = {
+    email: body.email.trim(),
+    full_name: typeof body.full_name === "string" ? body.full_name.trim() || null : null,
+    interest: normalizedInterest,
+    referral_source:
+      typeof body.referral_source === "string"
+        ? body.referral_source
+        : typeof body.source === "string"
+          ? body.source
+          : "platform_enquiry",
+    payload:
+      body.payload && typeof body.payload === "object"
+        ? body.payload
+        : {
+            ...(typeof body.topic === "string" ? { topic: body.topic } : {}),
+            ...(typeof body.message === "string" ? { message: body.message } : {}),
+          },
+    utm: body.utm && typeof body.utm === "object" ? body.utm : {},
+  };
+
   const resp = await fetchBackend("/api/waitlist", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
+    body: JSON.stringify(normalizedPayload),
     timeoutMs: 6000,
   });
 
@@ -90,8 +116,6 @@ export async function POST(request: Request) {
       return NextResponse.json(parsed ?? { status: "ok" });
     }
 
-    // Surface the backend's reason so the form can show something useful, but
-    // never its raw internals.
     const detail =
       parsed && typeof parsed === "object" && "detail" in parsed
         ? (parsed as { detail?: unknown }).detail
@@ -99,9 +123,38 @@ export async function POST(request: Request) {
     const reason =
       detail && typeof detail === "object" && "reason" in detail
         ? String((detail as { reason?: unknown }).reason)
-        : "Could not record the signup. Try again in a moment.";
+        : "Could not record the enquiry. Try again in a moment.";
 
     return NextResponse.json({ error: "signup_failed", reason }, { status: resp.status });
+  }
+
+  // Server-only Supabase service_role fallback when FastAPI is unavailable (e.g., Vercel serverless).
+  // Kept strictly server-side; the browser never sees SUPABASE_SERVICE_ROLE_KEY.
+  const supabaseUrl = (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || "").replace(/\/$/, "");
+  const serviceKey = (process.env.SUPABASE_SERVICE_ROLE_KEY || "").trim();
+  if (supabaseUrl && serviceKey) {
+    try {
+      const insertResp = await fetch(`${supabaseUrl}/rest/v1/waitlist_signups`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          apikey: serviceKey,
+          Authorization: `Bearer ${serviceKey}`,
+          Prefer: "return=representation",
+        },
+        body: JSON.stringify(normalizedPayload),
+        signal: AbortSignal.timeout(6000),
+      });
+      if (insertResp.ok) {
+        return NextResponse.json({
+          status: "recorded",
+          email: normalizedPayload.email,
+          _source: "database",
+        });
+      }
+    } catch {
+      /* fall through cleanly */
+    }
   }
 
   // ── Degrade, don't 500 ───────────────────────────────────────────────────

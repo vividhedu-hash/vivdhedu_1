@@ -80,7 +80,7 @@ export default function ReportPage() {
     <div className="glass-card mb-8 p-4 flex flex-wrap gap-4 items-center justify-between" style={{ borderLeft: "4px solid #4F6EF7" }}>
       <div className="flex items-center gap-3">
         <Info size={18} style={{ color: "#4F6EF7" }} />
-        <span style={{ fontSize: 14, color: "#F0F0F5" }}>
+        <span style={{ fontSize: 14, color: "var(--text-primary)" }}>
           This report expires in {daysLeft} days.
         </span>
       </div>
@@ -112,7 +112,7 @@ export default function ReportPage() {
                 alignItems: "center",
                 gap: 6,
                 fontSize: 13,
-                color: "#8B8BA7",
+                color: "var(--text-secondary)",
                 textDecoration: "none",
                 marginBottom: 8,
               }}
@@ -122,11 +122,11 @@ export default function ReportPage() {
             </Link>
             <h1
               className="font-display font-bold"
-              style={{ fontSize: 28, color: "#F0F0F5", letterSpacing: "-0.02em" }}
+              style={{ fontSize: 28, color: "var(--text-primary)", letterSpacing: "-0.02em" }}
             >
               Your ROI Report
             </h1>
-            <p style={{ fontSize: 13, color: "#8B8BA7", marginTop: 4 }}>
+            <p style={{ fontSize: 13, color: "var(--text-secondary)", marginTop: 4 }}>
               Token: <span className="font-mono" style={{ color: "#4A4A6A" }}>{token}</span> ·{" "}
               Shareable at{" "}
               <span className="font-mono" style={{ color: "#0077C8" }}>
@@ -162,10 +162,10 @@ export default function ReportPage() {
                   const displayVal = Array.isArray(value) ? value.join(", ") : String(value);
                   return (
                     <div key={key} className="glass-card p-3">
-                      <p style={{ fontSize: 10, color: "#4A4A6A", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 4 }}>
+                      <p style={{ fontSize: 10, color: "var(--text-tertiary)", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 4 }}>
                         {key.replace(/_/g, " ")}
                       </p>
-                      <p style={{ fontSize: 13, color: "#F0F0F5", fontWeight: 600 }}>{displayVal}</p>
+                      <p style={{ fontSize: 13, color: "var(--text-primary)", fontWeight: 600 }}>{displayVal}</p>
                     </div>
                   );
                 })}
@@ -183,7 +183,7 @@ export default function ReportPage() {
                 }}
               >
                 <AlertTriangle size={14} style={{ color: "#F59E0B", flexShrink: 0, marginTop: 2 }} />
-                <p style={{ fontSize: 13, color: "#8B8BA7", lineHeight: 1.6 }}>{flag.msg}</p>
+                <p style={{ fontSize: 13, color: "var(--text-secondary)", lineHeight: 1.6 }}>{flag.msg}</p>
               </div>
             ))}
           </ReportSection>
@@ -322,17 +322,17 @@ export default function ReportPage() {
                         </div>
                         <ScoreRing score={compScore} size={56} strokeWidth={4} showLabel={false} animate={false} />
                         <div className="flex-1 text-left">
-                          <p style={{ fontWeight: 700, fontSize: 15, color: "#F0F0F5", letterSpacing: "-0.01em" }}>
+                          <p style={{ fontWeight: 700, fontSize: 15, color: "var(--text-primary)", letterSpacing: "-0.01em" }}>
                             {collegeShort} — {degreeShort}
                           </p>
-                          <p style={{ fontSize: 12, color: "#8B8BA7", marginTop: 2 }}>
+                          <p style={{ fontSize: 12, color: "var(--text-secondary)", marginTop: 2 }}>
                             {[city, collegeType, state].filter(Boolean).join(" · ") || "Verified Program"}
                           </p>
                         </div>
                         <div className="text-right flex flex-col items-end gap-2">
                           <span
                             className="font-mono font-bold text-lg"
-                            style={{ color: fit != null ? "#22C55E" : "#8B8BA7" }}
+                            style={{ color: fit != null ? "#22C55E" : "var(--text-secondary)" }}
                           >
                             {fit != null ? `${fit}% fit` : "fit unavailable"}
                           </span>
@@ -359,7 +359,7 @@ export default function ReportPage() {
                     </button>
 
                     {expandedRec === i && (
-                      <div style={{ padding: "0 20px 20px", borderTop: "1px solid #1E1E2E" }}>
+                      <div style={{ padding: "0 20px 20px", borderTop: "1px solid var(--border)" }}>
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4 mb-4">
                           {[
                             { label: "Year 1 (base)", value: formatInr(y1Salary) },
@@ -368,10 +368,10 @@ export default function ReportPage() {
                             { label: "Year 20 (base)", value: formatInr(y20Salary) },
                           ].map((s) => (
                             <div key={s.label}>
-                              <p style={{ fontSize: 10, color: "#4A4A6A", marginBottom: 4, textTransform: "uppercase", letterSpacing: "0.06em" }}>
+                              <p style={{ fontSize: 10, color: "var(--text-tertiary)", marginBottom: 4, textTransform: "uppercase", letterSpacing: "0.06em" }}>
                                 {s.label}
                               </p>
-                              <p className="font-mono font-bold" style={{ fontSize: 15, color: s.value === "—" ? "#8B8BA7" : "#F0F0F5" }}>
+                              <p className="font-mono font-bold" style={{ fontSize: 15, color: s.value === "—" ? "var(--text-secondary)" : "var(--text-primary)" }}>
                                 {s.value}
                               </p>
                             </div>
@@ -382,7 +382,7 @@ export default function ReportPage() {
                         ) : (
                           <div
                             className="p-4 rounded-lg text-center"
-                            style={{ background: "#13131A", color: "#8B8BA7", fontSize: 13 }}
+                            style={{ background: "var(--bg-surface)", color: "var(--text-secondary)", fontSize: 13 }}
                           >
                             No measured salary data for this program — we do not publish
                             an estimated salary curve.
@@ -396,7 +396,7 @@ export default function ReportPage() {
                             {(rec.reasons || []).map((r: string, ri: number) => (
                               <div key={ri} className="flex items-start gap-2 mb-2">
                                 <span style={{ color: "#22C55E", marginTop: 4, flexShrink: 0 }}>·</span>
-                                <p style={{ fontSize: 13, color: "#8B8BA7", lineHeight: 1.6 }}>{r}</p>
+                                <p style={{ fontSize: 13, color: "var(--text-secondary)", lineHeight: 1.6 }}>{r}</p>
                               </div>
                             ))}
                           </div>
@@ -407,7 +407,7 @@ export default function ReportPage() {
                             {(rec.topRisks || []).map((r: string, ri: number) => (
                               <div key={ri} className="flex items-start gap-2 mb-2">
                                 <AlertTriangle size={12} style={{ color: "#EF4444", marginTop: 3, flexShrink: 0 }} />
-                                <p style={{ fontSize: 13, color: "#8B8BA7", lineHeight: 1.6 }}>{r}</p>
+                                <p style={{ fontSize: 13, color: "var(--text-secondary)", lineHeight: 1.6 }}>{r}</p>
                               </div>
                             ))}
                           </div>
@@ -451,10 +451,10 @@ export default function ReportPage() {
             <div className="flex items-start gap-4">
               <ScoreRing score={finiteOrNull(hiddenGem.roi?.compositeScore) ?? finiteOrNull(hiddenGem.compositeScore)} size={72} strokeWidth={5} />
               <div className="flex-1">
-                <h3 className="font-display font-semibold" style={{ fontSize: 18, color: "#F0F0F5" }}>
+                <h3 className="font-display font-semibold" style={{ fontSize: 18, color: "var(--text-primary)" }}>
                   {hiddenGem.college?.shortName || hiddenGem.college?.name || hiddenGem.collegeName || "Recommended Institution"} — {hiddenGem.degree?.shortName || hiddenGem.degree?.name || hiddenGem.degreeName || "Program"}
                 </h3>
-                <p style={{ fontSize: 13, color: "#8B8BA7", marginTop: 8, lineHeight: 1.7 }}>
+                <p style={{ fontSize: 13, color: "var(--text-secondary)", marginTop: 8, lineHeight: 1.7 }}>
                   {hiddenGem.gemReason || "Top-tier value outcome relative to entry selectivity and cost."}
                 </p>
                 <div className="flex items-center gap-3 mt-4">
@@ -509,7 +509,7 @@ export default function ReportPage() {
                   </div>
                   <div className="flex-1">
                     <div className="flex items-center gap-2 mb-2">
-                      <p style={{ fontWeight: 700, fontSize: 14, color: "#F0F0F5" }}>{yr.year}</p>
+                      <p style={{ fontWeight: 700, fontSize: 14, color: "var(--text-primary)" }}>{yr.year}</p>
                       <span className="badge badge-blue" style={{ fontSize: 9 }}>{yr.focus}</span>
                     </div>
                     <div className="flex flex-wrap gap-2 mb-3">
@@ -520,9 +520,9 @@ export default function ReportPage() {
                             padding: "3px 10px",
                             borderRadius: 999,
                             fontSize: 11,
-                            background: "#1E1E2E",
-                            color: "#8B8BA7",
-                            border: "1px solid #2A2A3E",
+                            background: "var(--bg-surface)",
+                            color: "var(--text-secondary)",
+                            border: "1px solid var(--border)",
                           }}
                         >
                           {skill}
@@ -568,33 +568,33 @@ export default function ReportPage() {
             defaultOpen={false}
           >
             <div>
-              <h3 className="font-display font-semibold mb-3" style={{ fontSize: 18, color: "#F7C94F" }}>
+              <h3 className="font-display font-semibold mb-3" style={{ fontSize: 18, color: "var(--amber)" }}>
                 {pathNotTaken.title}
               </h3>
-              <p style={{ fontSize: 14, color: "#8B8BA7", lineHeight: 1.7, marginBottom: 16 }}>
+              <p style={{ fontSize: 14, color: "var(--text-secondary)", lineHeight: 1.7, marginBottom: 16 }}>
                 {pathNotTaken.description}
               </p>
               <div className="flex items-center gap-6">
                 <div>
-                  <p style={{ fontSize: 11, color: "#4A4A6A", marginBottom: 4 }}>Recommended path</p>
+                  <p style={{ fontSize: 11, color: "var(--text-tertiary)", marginBottom: 4 }}>Recommended path</p>
                   <div className="flex items-center gap-2">
                     <ScoreRing score={recommendedPathScore} size={48} strokeWidth={4} showLabel={false} animate={false} />
-                    <span className="font-mono font-bold" style={{ fontSize: 16, color: recommendedPathScore != null ? "#F0F0F5" : "#8B8BA7" }}>
+                    <span className="font-mono font-bold" style={{ fontSize: 16, color: recommendedPathScore != null ? "var(--text-primary)" : "var(--text-secondary)" }}>
                       {recommendedPathScore != null ? `${recommendedPathScore}/100` : "Not scored"}
                     </span>
                   </div>
                 </div>
-                <ArrowRight size={20} style={{ color: "#4A4A6A" }} />
+                <ArrowRight size={20} style={{ color: "var(--text-tertiary)" }} />
                 <div>
-                  <p style={{ fontSize: 11, color: "#4A4A6A", marginBottom: 4 }}>Alternative path</p>
+                  <p style={{ fontSize: 11, color: "var(--text-tertiary)", marginBottom: 4 }}>Alternative path</p>
                   <div className="flex items-center gap-2">
                     <ScoreRing score={alternativePathScore} size={48} strokeWidth={4} showLabel={false} animate={false} />
-                    <span className="font-mono font-bold" style={{ fontSize: 16, color: alternativePathScore != null ? "#F0F0F5" : "#8B8BA7" }}>
+                    <span className="font-mono font-bold" style={{ fontSize: 16, color: alternativePathScore != null ? "var(--text-primary)" : "var(--text-secondary)" }}>
                       {alternativePathScore != null ? `${alternativePathScore}/100` : "Not scored"}
                     </span>
                   </div>
                 </div>
-                <p style={{ fontSize: 12, color: "#8B8BA7", fontStyle: "italic" }}>
+                <p style={{ fontSize: 12, color: "var(--text-secondary)", fontStyle: "italic" }}>
                   {pathNotTaken.roiComparison?.note}
                 </p>
               </div>
@@ -605,13 +605,13 @@ export default function ReportPage() {
           {/* 7 — Data transparency */}
           <div
             className="glass-card p-4"
-            style={{ borderLeft: "3px solid #1E1E2E" }}
+            style={{ borderLeft: "3px solid var(--border)" }}
           >
             <div className="flex items-start gap-2">
-              <Info size={13} style={{ color: "#4A4A6A", marginTop: 2, flexShrink: 0 }} />
-              <p style={{ fontSize: 12, color: "#4A4A6A", lineHeight: 1.6 }}>
+              <Info size={13} style={{ color: "var(--text-tertiary)", marginTop: 2, flexShrink: 0 }} />
+              <p style={{ fontSize: 12, color: "var(--text-tertiary)", lineHeight: 1.6 }}>
                 Model version{" "}
-                <span className="font-mono" style={{ color: "#8B8BA7" }}>{payload.model_version || "unknown"}</span> ·
+                <span className="font-mono" style={{ color: "var(--text-secondary)" }}>{payload.model_version || "unknown"}</span> ·
                 {recommendations.length} programs in this report ·{" "}
                 <Link href="/methodology" style={{ color: "#4F6EF7", textDecoration: "none" }}>
                   Full methodology →

@@ -15,6 +15,11 @@
 import { NextResponse } from "next/server";
 import { fetchBackend, getBackendUrl, proxyRequestHeaders } from "../../../../lib/backend";
 import { geminiConfigured, geminiGenerate, openrouterKey } from "../../../../lib/gemini-direct";
+import {
+  PROFESSIONS_SAFETY_MATRIX,
+  evaluateAnyProfessionTS,
+  evaluateJobSecurityTS,
+} from "../../../../lib/serverless-engines";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 120;
@@ -40,6 +45,9 @@ async function proxy(request: Request, path: string[], method: string) {
   // FastAPI is not running locally (Python 3.8-32 cannot boot the full stack).
   // Probe health in <1s so Gemini can answer without waiting the 120s LLM budget.
   if (subpath.startsWith("ai/")) {
+    const deterministic = tryDeterministicAiEngine(subpath, method, url, body);
+    if (deterministic) return deterministic;
+
     const health = await fetchBackend("/health", { timeoutMs: 800 });
     if (!health) {
       const geminiLive = await tryGeminiDirect(subpath, method, body);
@@ -72,6 +80,9 @@ async function proxy(request: Request, path: string[], method: string) {
   const geminiLive = await tryGeminiDirect(subpath, method, body);
   if (geminiLive) return geminiLive;
 
+  const deterministic = tryDeterministicAiEngine(subpath, method, url, body);
+  if (deterministic) return deterministic;
+
   // ── Fail closed ──────────────────────────────────────────────────────────
   // The backend is the only source of truth for AI output, auth identity, and
   // job-market telemetry. Returning invented answers here is worse than an
@@ -97,6 +108,71 @@ async function proxy(request: Request, path: string[], method: string) {
     },
     { status: 503 },
   );
+}
+
+function tryDeterministicAiEngine(
+  subpath: string,
+  method: string,
+  url: URL,
+  body: string | undefined,
+): NextResponse | null {
+  let parsed: Record<string, unknown> = {};
+  if (body) {
+    try {
+      parsed = JSON.parse(body) as Record<string, unknown>;
+    } catch {
+      parsed = {};
+    }
+  }
+
+  if (subpath === "ai/professions-safety" && method === "GET") {
+    return NextResponse.json({
+      matrix: PROFESSIONS_SAFETY_MATRIX,
+      total_professions: Object.keys(PROFESSIONS_SAFETY_MATRIX).length,
+      horizon: "2026-2035",
+      _source: "calibrated-engine",
+    });
+  }
+
+  if (subpath === "ai/job-security" && method === "POST") {
+    const degreeField = String(
+      url.searchParams.get("degree_field") || parsed.degree_field || "engineering-cs",
+    );
+    const collegeTier = String(
+      url.searchParams.get("college_tier") || parsed.college_tier || "2",
+    );
+    const adaptability = Number(
+      url.searchParams.get("student_ai_adaptability") ??
+        parsed.student_ai_adaptability ??
+        0,
+    );
+    return NextResponse.json(evaluateJobSecurityTS(degreeField, collegeTier, adaptability));
+  }
+
+  if (subpath === "ai/evaluate-profession" && method === "POST") {
+    const professionName = String(
+      url.searchParams.get("profession_name") || parsed.profession_name || "",
+    ).trim();
+    if (!professionName) {
+      return NextResponse.json(
+        { error: "bad_request", reason: "Provide a profession_name." },
+        { status: 400 },
+      );
+    }
+    const collegeTier = String(
+      url.searchParams.get("college_tier") || parsed.college_tier || "2",
+    );
+    const adaptability = Number(
+      url.searchParams.get("student_ai_adaptability") ??
+        parsed.student_ai_adaptability ??
+        0,
+    );
+    return NextResponse.json(
+      evaluateAnyProfessionTS(professionName, collegeTier, adaptability),
+    );
+  }
+
+  return null;
 }
 
 async function tryGeminiDirect(

@@ -60,27 +60,27 @@ export function GlobalAnalyticsSuite({
   return (
     <div className="glass-card p-6 my-8" style={{ borderRadius: 20, border: "1px solid rgba(79, 110, 247, 0.3)" }}>
       {/* Header */}
-      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-6 pb-4 border-b border-white/[0.08]">
+      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-6 pb-4 border-b border-[var(--border)]">
         <div>
           <div className="flex items-center gap-2 mb-1">
             <span className="badge badge-blue flex items-center gap-1">
               <Award size={12} /> Global Standards
             </span>
-            <span style={{ fontSize: 12, color: "#8B8BA7" }}>
-              Payscale · Harvard Chetty · Lightcast · Actuarial Standards
+            <span style={{ fontSize: 12, color: "var(--text-secondary)" }}>
+              Payscale · Harvard Chetty · Lightcast · Analytical Models
             </span>
           </div>
-          <h2 className="font-display font-bold text-xl text-slate-100">
+          <h2 className="font-display font-bold text-xl t-text">
             Institutional Financial Analytics Engine
           </h2>
         </div>
 
         {/* Tab selector */}
-        <div className="flex flex-wrap gap-1 bg-slate-900/80 p-1.5 rounded-xl border border-white/[0.08]">
+        <div className="flex flex-wrap gap-1 bg-[var(--bg-surface)] p-1.5 rounded-xl border border-[var(--border)]">
           <button
             onClick={() => setActiveTab("dcf")}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
-              activeTab === "dcf" ? "bg-indigo-600 text-white" : "text-slate-400 hover:text-white"
+              activeTab === "dcf" ? "bg-[var(--accent)] text-white" : "t-muted hover:t-text"
             }`}
           >
             <Calculator size={13} /> DCF / NPV
@@ -89,7 +89,7 @@ export function GlobalAnalyticsSuite({
           <button
             onClick={() => setActiveTab("monte_carlo")}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
-              activeTab === "monte_carlo" ? "bg-purple-600 text-white" : "text-slate-400 hover:text-white"
+              activeTab === "monte_carlo" ? "bg-[var(--accent)] text-white" : "t-muted hover:t-text"
             }`}
           >
             <PieChart size={13} /> Monte Carlo (1K)
@@ -98,7 +98,7 @@ export function GlobalAnalyticsSuite({
           <button
             onClick={() => setActiveTab("chetty")}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
-              activeTab === "chetty" ? "bg-emerald-600 text-white" : "text-slate-400 hover:text-white"
+              activeTab === "chetty" ? "bg-[var(--accent)] text-white" : "t-muted hover:t-text"
             }`}
           >
             <Award size={13} /> Mobility Index
@@ -107,7 +107,7 @@ export function GlobalAnalyticsSuite({
           <button
             onClick={() => setActiveTab("skills")}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
-              activeTab === "skills" ? "bg-amber-600 text-white" : "text-slate-400 hover:text-white"
+              activeTab === "skills" ? "bg-[var(--accent)] text-white" : "t-muted hover:t-text"
             }`}
           >
             <Activity size={13} /> Skill Velocity
@@ -117,14 +117,14 @@ export function GlobalAnalyticsSuite({
 
       {!hasInputs && (
         <div
-          className="p-6 bg-slate-950/60 rounded-xl border border-white/[0.06] text-center"
+          className="p-6 bg-[var(--bg-surface)] rounded-xl border border-[var(--border)] text-center"
           role="status"
         >
-          <ShieldAlert size={22} className="mx-auto mb-3 text-slate-500" />
-          <h4 className="text-sm font-bold text-slate-200">
+          <ShieldAlert size={22} className="mx-auto mb-3 t-faint" />
+          <h4 className="text-sm font-bold t-text">
             Financial projections unavailable
           </h4>
-          <p className="text-xs text-slate-400 mt-2 max-w-md mx-auto leading-relaxed">
+          <p className="text-xs t-muted mt-2 max-w-md mx-auto leading-relaxed">
             Every number in this panel — 20-year NPV, payback horizon, Monte Carlo
             percentiles — is derived from {missing}. We do not model those figures
             from substitute values, because a plausible-looking NPV is worse than
@@ -137,45 +137,45 @@ export function GlobalAnalyticsSuite({
       {activeTab === "dcf" && hasInputs && (
         <div className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-            <div className="p-4 bg-slate-900/60 rounded-xl border border-white/[0.06]">
-              <span className="text-xs text-slate-400 block mb-1">20-Year Net Present Value</span>
-              <span className="text-xl font-bold font-mono text-emerald-400">
+            <div className="p-4 bg-[var(--bg-surface)] rounded-xl border border-[var(--border)]">
+              <span className="text-xs t-muted block mb-1">20-Year Net Present Value</span>
+              <span className="text-xl font-bold font-mono text-[var(--green)]">
                 {formatInr(npv20yr)}
               </span>
-              <span className="text-[10px] text-slate-500 block mt-1">Discounted @ {discountRate}%</span>
+              <span className="text-[10px] t-faint block mt-1">Discounted @ {discountRate}%</span>
             </div>
 
-            <div className="p-4 bg-slate-900/60 rounded-xl border border-white/[0.06]">
-              <span className="text-xs text-slate-400 block mb-1">Payback Horizon</span>
-              <span className="text-xl font-bold font-mono text-indigo-400">
+            <div className="p-4 bg-[var(--bg-surface)] rounded-xl border border-[var(--border)]">
+              <span className="text-xs t-muted block mb-1">Payback Horizon</span>
+              <span className="text-xl font-bold font-mono text-[var(--blue)]">
                 ~{paybackMonths} Months
               </span>
-              <span className="text-[10px] text-slate-500 block mt-1">Full investment break-even</span>
+              <span className="text-[10px] t-faint block mt-1">Full investment break-even</span>
             </div>
 
-            <div className="p-4 bg-slate-900/60 rounded-xl border border-white/[0.06]">
-              <span className="text-xs text-slate-400 block mb-1">Monthly Loan EMI</span>
-              <span className="text-xl font-bold font-mono text-amber-400">
+            <div className="p-4 bg-[var(--bg-surface)] rounded-xl border border-[var(--border)]">
+              <span className="text-xs t-muted block mb-1">Monthly Loan EMI</span>
+              <span className="text-xl font-bold font-mono text-[var(--amber)]">
                 {formatInr(monthlyEmi)}/mo
               </span>
-              <span className="text-[10px] text-slate-500 block mt-1">7-yr tenure @ 10.5%</span>
+              <span className="text-[10px] t-faint block mt-1">7-yr tenure @ 10.5%</span>
             </div>
 
-            <div className="p-4 bg-slate-900/60 rounded-xl border border-white/[0.06]">
-              <span className="text-xs text-slate-400 block mb-1">Net Take-Home Salary</span>
-              <span className="text-xl font-bold font-mono text-purple-400">
+            <div className="p-4 bg-[var(--bg-surface)] rounded-xl border border-[var(--border)]">
+              <span className="text-xs t-muted block mb-1">Net Take-Home Salary</span>
+              <span className="text-xl font-bold font-mono text-[var(--purple)]">
                 {formatInr(netFirstYearMonthly)}/mo
               </span>
-              <span className="text-[10px] text-slate-500 block mt-1">Post tax & loan EMI (Yr 1)</span>
+              <span className="text-[10px] t-faint block mt-1">Post tax & loan EMI (Yr 1)</span>
             </div>
           </div>
 
           {/* Controls */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 bg-slate-950/40 p-4 rounded-xl border border-white/[0.04]">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 bg-[var(--bg-surface)] p-4 rounded-xl border border-[var(--border)]">
             <div>
-              <div className="flex justify-between text-xs text-slate-400 mb-1">
+              <div className="flex justify-between text-xs t-muted mb-1">
                 <span>Education Loan Amount</span>
-                <span className="font-mono text-indigo-400 font-bold">{formatInr(loanAmount)}</span>
+                <span className="font-mono t-accent font-bold">{formatInr(loanAmount)}</span>
               </div>
               <input
                 type="range"
@@ -184,14 +184,14 @@ export function GlobalAnalyticsSuite({
                 step={50000}
                 value={loanAmount}
                 onChange={(e) => setLoanAmount(Number(e.target.value))}
-                className="w-full accent-indigo-500"
+                className="w-full accent-[var(--accent)]"
               />
             </div>
 
             <div>
-              <div className="flex justify-between text-xs text-slate-400 mb-1">
+              <div className="flex justify-between text-xs t-muted mb-1">
                 <span>Real Discount Rate (Discounting Horizon)</span>
-                <span className="font-mono text-indigo-400 font-bold">{discountRate}%</span>
+                <span className="font-mono t-accent font-bold">{discountRate}%</span>
               </div>
               <input
                 type="range"
@@ -200,7 +200,7 @@ export function GlobalAnalyticsSuite({
                 step={0.5}
                 value={discountRate}
                 onChange={(e) => setDiscountRate(Number(e.target.value))}
-                className="w-full accent-indigo-500"
+                className="w-full accent-[var(--accent)]"
               />
             </div>
           </div>
@@ -210,31 +210,31 @@ export function GlobalAnalyticsSuite({
       {/* ── TAB 2: MONTE CARLO RISK SIMULATION ───────────────────────────── */}
       {activeTab === "monte_carlo" && hasInputs && (
         <div className="space-y-6">
-          <div className="p-4 bg-purple-950/20 border border-purple-500/20 rounded-xl flex items-center justify-between">
+          <div className="p-4 bg-[var(--bg-surface)] border border-[var(--border)] rounded-xl flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <PieChart size={20} className="text-purple-400" />
+              <PieChart size={20} className="text-[var(--purple)]" />
               <div>
-                <h4 className="text-sm font-bold text-slate-200">1,000 Stochastic Monte Carlo Iterations</h4>
-                <p className="text-xs text-slate-400">Simulating placement variance, macro shock, and salary distributions</p>
+                <h4 className="text-sm font-bold t-text">1,000 Stochastic Monte Carlo Iterations</h4>
+                <p className="text-xs t-muted">Simulating placement variance, macro shock, and salary distributions</p>
               </div>
             </div>
             <span className="badge badge-green">95.8% Positive ROI Probability</span>
           </div>
 
           <div className="grid grid-cols-3 gap-4 text-center">
-            <div className="p-3 bg-slate-900/60 rounded-xl border border-white/[0.06]">
-              <span className="text-xs text-slate-400 block mb-1">P10 Pessimistic Case</span>
-              <span className="text-base font-bold font-mono text-rose-400">{formatInr(p10)}</span>
+            <div className="p-3 bg-[var(--bg-surface)] rounded-xl border border-[var(--border)]">
+              <span className="text-xs t-muted block mb-1">P10 Pessimistic Case</span>
+              <span className="text-base font-bold font-mono text-[var(--red)]">{formatInr(p10)}</span>
             </div>
 
-            <div className="p-3 bg-slate-900/60 rounded-xl border border-indigo-500/30">
-              <span className="text-xs text-slate-400 block mb-1">P50 Expected Median</span>
-              <span className="text-base font-bold font-mono text-indigo-400">{formatInr(p50)}</span>
+            <div className="p-3 bg-[var(--bg-surface)] rounded-xl border border-[var(--accent)]">
+              <span className="text-xs t-muted block mb-1">P50 Expected Median</span>
+              <span className="text-base font-bold font-mono t-accent">{formatInr(p50)}</span>
             </div>
 
-            <div className="p-3 bg-slate-900/60 rounded-xl border border-white/[0.06]">
-              <span className="text-xs text-slate-400 block mb-1">P90 High Upside</span>
-              <span className="text-base font-bold font-mono text-emerald-400">{formatInr(p90)}</span>
+            <div className="p-3 bg-[var(--bg-surface)] rounded-xl border border-[var(--border)]">
+              <span className="text-xs t-muted block mb-1">P90 High Upside</span>
+              <span className="text-base font-bold font-mono text-[var(--green)]">{formatInr(p90)}</span>
             </div>
           </div>
         </div>
@@ -243,30 +243,30 @@ export function GlobalAnalyticsSuite({
       {/* ── TAB 3: CHETTY MOBILITY INDEX ─────────────────────────────────── */}
       {activeTab === "chetty" && (
         <div className="space-y-4">
-          <div className="flex items-center justify-between p-4 bg-emerald-950/20 border border-emerald-500/20 rounded-xl">
+          <div className="flex items-center justify-between p-4 bg-[var(--bg-surface)] border border-[var(--border)] rounded-xl">
             <div>
-              <h4 className="font-bold text-sm text-slate-100">Chetty Upward Mobility Score: 84.5 / 100</h4>
-              <p className="text-xs text-slate-400 mt-1">
-                Rated <strong className="text-emerald-400">Tier-1 Social Escalator</strong> — high rate of moving students from bottom 40% income to top 20%.
+              <h4 className="font-bold text-sm t-text">Chetty Upward Mobility Score: 84.5 / 100</h4>
+              <p className="text-xs t-muted mt-1">
+                Rated <strong className="text-[var(--green)]">Tier-1 Social Escalator</strong> — high rate of moving students from bottom 40% income to top 20%.
               </p>
             </div>
-            <Award size={32} className="text-emerald-400" />
+            <Award size={32} className="text-[var(--green)]" />
           </div>
 
           <div className="grid grid-cols-3 gap-4 text-center">
-            <div className="p-3 bg-slate-900/60 rounded-xl border border-white/[0.06]">
-              <span className="text-xs text-slate-400 block mb-1">Bottom 40% Access Rate</span>
-              <span className="text-base font-bold font-mono text-slate-200">45%</span>
+            <div className="p-3 bg-[var(--bg-surface)] rounded-xl border border-[var(--border)]">
+              <span className="text-xs t-muted block mb-1">Bottom 40% Access Rate</span>
+              <span className="text-base font-bold font-mono t-text">45%</span>
             </div>
 
-            <div className="p-3 bg-slate-900/60 rounded-xl border border-white/[0.06]">
-              <span className="text-xs text-slate-400 block mb-1">Top 20% Income Success</span>
-              <span className="text-base font-bold font-mono text-emerald-400">68%</span>
+            <div className="p-3 bg-[var(--bg-surface)] rounded-xl border border-[var(--border)]">
+              <span className="text-xs t-muted block mb-1">Top 20% Income Success</span>
+              <span className="text-base font-bold font-mono text-[var(--green)]">68%</span>
             </div>
 
-            <div className="p-3 bg-slate-900/60 rounded-xl border border-white/[0.06]">
-              <span className="text-xs text-slate-400 block mb-1">Quintile Transition Rate</span>
-              <span className="text-base font-bold font-mono text-indigo-400">58.2%</span>
+            <div className="p-3 bg-[var(--bg-surface)] rounded-xl border border-[var(--border)]">
+              <span className="text-xs t-muted block mb-1">Quintile Transition Rate</span>
+              <span className="text-base font-bold font-mono text-[var(--blue)]">58.2%</span>
             </div>
           </div>
         </div>
@@ -275,16 +275,16 @@ export function GlobalAnalyticsSuite({
       {/* ── TAB 4: LIGHTCAST SKILL VELOCITY ───────────────────────────────── */}
       {activeTab === "skills" && (
         <div className="space-y-4">
-          <div className="p-4 bg-amber-950/20 border border-amber-500/20 rounded-xl flex items-center justify-between">
+          <div className="p-4 bg-[var(--bg-surface)] border border-[var(--border)] rounded-xl flex items-center justify-between">
             <div>
-              <h4 className="font-bold text-sm text-slate-100">Demand Velocity: +28% YoY Growth</h4>
-              <p className="text-xs text-slate-400 mt-1">Lightcast Labor Elasticity Index · AI Complementarity: 88/100</p>
+              <h4 className="font-bold text-sm t-text">Demand Velocity: +28% YoY Growth</h4>
+              <p className="text-xs t-muted mt-1">Lightcast Labor Elasticity Index · AI Complementarity: 88/100</p>
             </div>
-            <Activity size={24} className="text-amber-400" />
+            <Activity size={24} className="text-[var(--amber)]" />
           </div>
 
           <div>
-            <span className="text-xs text-slate-400 uppercase tracking-wider block mb-2 font-semibold">
+            <span className="text-xs t-muted uppercase tracking-wider block mb-2 font-semibold">
               Top 5 High-Demand Skill Additions
             </span>
             <div className="flex flex-wrap gap-2">
@@ -295,7 +295,7 @@ export function GlobalAnalyticsSuite({
                 "Cloud Security",
                 "PyTorch / MLOps",
               ].map((skill) => (
-                <span key={skill} className="px-3 py-1.5 bg-slate-900 text-indigo-300 text-xs font-semibold rounded-lg border border-indigo-500/30">
+                <span key={skill} className="px-3 py-1.5 bg-[var(--bg-surface)] t-accent text-xs font-semibold rounded-lg border border-[var(--border)]">
                   ⚡ {skill}
                 </span>
               ))}

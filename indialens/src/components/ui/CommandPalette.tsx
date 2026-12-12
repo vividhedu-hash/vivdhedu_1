@@ -35,20 +35,42 @@ export function CommandPalette() {
 
   const commands: CommandItem[] = [
     {
-      id: "cockpit",
-      category: "Simulation & Tools",
-      label: "Open Actuarial Cockpit (20-Year NPV)",
+      id: "marketplace",
+      category: "Marketplace & Discovery",
+      label: "Explore All Courses, Degrees & Certifications",
       shortcut: "↵",
-      icon: <TrendingUp size={14} className="text-emerald-500" />,
+      icon: <BookOpen size={14} className="text-[var(--accent)]" />,
       action: () => {
-        router.push("/workspace");
+        router.push("/marketplace");
+        setIsOpen(false);
+      },
+    },
+    {
+      id: "universities",
+      category: "Marketplace & Discovery",
+      label: "Explore Universities & Institutional Profiles",
+      shortcut: "↵",
+      icon: <Compass size={14} className="text-emerald-500" />,
+      action: () => {
+        router.push("/universities");
+        setIsOpen(false);
+      },
+    },
+    {
+      id: "careers",
+      category: "Marketplace & Discovery",
+      label: "Explore Career Pathways & Specialisations",
+      shortcut: "↵",
+      icon: <TrendingUp size={14} className="text-indigo-500" />,
+      action: () => {
+        router.push("/careers");
         setIsOpen(false);
       },
     },
     {
       id: "compare",
-      category: "Simulation & Tools",
-      label: "Compare Degree Programs Side-by-Side",
+      category: "Decision Tools",
+      label: "Compare Courses Side-by-Side & Loan EMI Calculator",
       shortcut: "↵",
       icon: <Scale size={14} className="text-indigo-500" />,
       action: () => {
@@ -57,11 +79,22 @@ export function CommandPalette() {
       },
     },
     {
-      id: "weights",
-      category: "Simulation & Tools",
-      label: "Adjust 7-Vector Decision Weights",
+      id: "onboard",
+      category: "Decision Tools",
+      label: "Start Career Finder (2-Minute Guided Match)",
       shortcut: "↵",
       icon: <Sliders size={14} className="text-accent" />,
+      action: () => {
+        router.push("/onboard");
+        setIsOpen(false);
+      },
+    },
+    {
+      id: "workspace",
+      category: "Student Workspace",
+      label: "Open Student Workspace & Saved Shortlist",
+      shortcut: "↵",
+      icon: <TrendingUp size={14} className="text-emerald-500" />,
       action: () => {
         router.push("/workspace");
         setIsOpen(false);
@@ -69,8 +102,8 @@ export function CommandPalette() {
     },
     {
       id: "explore",
-      category: "Navigation",
-      label: "Explore All Verified College Programs",
+      category: "Directories",
+      label: "View Full Programme & Degree Index",
       shortcut: "↵",
       icon: <Compass size={14} className="text-amber-500" />,
       action: () => {
@@ -79,20 +112,20 @@ export function CommandPalette() {
       },
     },
     {
-      id: "methodology",
-      category: "Documentation",
-      label: "Actuarial Methodology & Data Provenance",
+      id: "resources",
+      category: "Resources",
+      label: "Education Guides, Scholarships & FAQs",
       shortcut: "↵",
       icon: <BookOpen size={14} className="text-sys-blue" />,
       action: () => {
-        router.push("/methodology");
+        router.push("/resources");
         setIsOpen(false);
       },
     },
     {
       id: "advisor",
-      category: "Navigation",
-      label: "AI Admissions & Career Advisor",
+      category: "Decision Tools",
+      label: "Ask AI Education & Admissions Mentor",
       shortcut: "↵",
       icon: <Sparkles size={14} className="text-purple-500" />,
       action: () => {
@@ -102,21 +135,21 @@ export function CommandPalette() {
     },
     {
       id: "iit-bombay",
-      category: "Quick Program Lookups",
-      label: "IIT Bombay — B.Tech Computer Science (20Y NPV: ₹4.8Cr)",
+      category: "Quick Institution Lookups",
+      label: "IIT Bombay — University Profile & Courses",
       icon: <Zap size={14} className="text-accent" />,
       action: () => {
-        router.push("/explore?q=IIT+Bombay");
+        router.push("/marketplace?search=IIT+Bombay");
         setIsOpen(false);
       },
     },
     {
       id: "bits-pilani",
-      category: "Quick Program Lookups",
-      label: "BITS Pilani — B.E. Electronics & Instrumentation",
+      category: "Quick Institution Lookups",
+      label: "BITS Pilani — Programmes & Fees",
       icon: <Zap size={14} className="text-accent" />,
       action: () => {
-        router.push("/explore?q=BITS+Pilani");
+        router.push("/marketplace?search=BITS+Pilani");
         setIsOpen(false);
       },
     },

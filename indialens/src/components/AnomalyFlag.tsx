@@ -64,21 +64,21 @@ export function AnomalyFlag({
           <div>
             <p
               className="font-semibold text-sm"
-              style={{ color: "#F0F0F5" }}
+              style={{ color: "var(--text-primary)" }}
             >
               {field}
             </p>
             <div className="flex items-center gap-3 mt-1">
               <span
                 className="font-mono text-xs"
-                style={{ color: "#8B8BA7" }}
+                style={{ color: "var(--text-secondary)" }}
               >
                 {priorValue}
               </span>
-              <span style={{ color: "#4A4A6A", fontSize: 10 }}>→</span>
+              <span style={{ color: "var(--text-tertiary)", fontSize: 10 }}>→</span>
               <span
                 className="font-mono text-xs font-bold"
-                style={{ color: "#F0F0F5" }}
+                style={{ color: "var(--text-primary)" }}
               >
                 {newValue}
               </span>

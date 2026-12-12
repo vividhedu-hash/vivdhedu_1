@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Database, ShieldCheck, Scale } from "lucide-react";
-import { WaitlistForm } from "@/components/WaitlistForm";
+import { GuidanceTrigger } from "@/components/GuidanceTrigger";
 import { PageHeader, SectionHeader } from "@/components/PageHeader";
 import { RevealGroup } from "@/components/Reveal";
 import { APP_URL, BRAND, mailtoLink } from "@/lib/brand";
@@ -130,15 +130,15 @@ export default function AboutPage() {
       {/* ── Page header ─────────────────────────────────────────── */}
       <div className="container-xl page-header">
         <PageHeader
-          kicker="What this is"
+          kicker="About VividhEdu"
           title={
             <>
-              A degree is an asset.
+              Discover the right course.
               <br />
-              <span className="t-faint">Most people price it like a receipt.</span>
+              <span className="t-faint">Evaluate every option with clear data.</span>
             </>
           }
-          lead={`Rankings describe institutions. Brochures describe the best year a department ever had. Neither one tells you what the next four years of your life cost, or what happens if the salary does not arrive. ${BRAND.name} models the degree as you hold it: your budget, your loan appetite, your risk tolerance, your tolerance for a bad year.`}
+          lead={`Rankings highlight institutions. Brochures showcase highlights. Neither tells you cleanly how fees, duration, curriculum fit and career paths compare for your goals. ${BRAND.name} brings course discovery, institutional profiles and analytical tools together in one marketplace built for learners.`}
         />
       </div>
 
@@ -250,42 +250,58 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* ── Waitlist ─────────────────────────────────────────────── */}
+      {/* ── Explore CTA ───────────────────────────────────────────── */}
       <section className="page-band page-section">
         <div className="container-xl">
           <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start">
             <div>
-              <SectionHeader kicker="Evaluate" title="Try it before you judge it" />
+              <SectionHeader kicker="Start Exploring" title="See the marketplace in action" />
               <p className="body-p max-w-xl">
-                Everything described on this page is free during launch and needs
-                no account for a first report. Run your own case and see whether the
-                output is worth trusting for your situation — that is the only
-                evaluation that counts.
+                Every course listing, institutional directory page and decision calculator on{" "}
+                {BRAND.name} is open to explore without creating an account first. Browse courses
+                and compare options directly before requesting advisor help.
               </p>
-              <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-                <Link href="/onboard" className="btn-primary">
-                  Start your free analysis
+              <div className="mt-7 flex flex-wrap gap-3">
+                <Link href="/marketplace" className="btn-primary">
+                  Explore Courses
                   <ArrowRight size={14} aria-hidden="true" />
                 </Link>
-                <Link href="/pricing" className="btn-secondary">
-                  Read the pricing
+                <Link href="/universities" className="btn-secondary">
+                  Browse Universities
+                </Link>
+                <Link href="/onboard" className="btn-ghost">
+                  Run Career Finder
                 </Link>
               </div>
               <div className="mt-7 flex items-start gap-2.5">
                 <Scale size={14} className="mt-0.5 flex-shrink-0 t-faint" aria-hidden="true" />
                 <p className="text-[12px] leading-relaxed t-faint">
-                  Questions about the data or the method?{" "}
+                  Questions about our data or institutional records?{" "}
                   <a
                     href={mailtoLink("Question about your data")}
                     className="font-semibold text-accent underline underline-offset-2"
                   >
                     Email us
                   </a>{" "}
-                  and a person will reply.
+                  and our team will respond.
                 </p>
               </div>
             </div>
-            <WaitlistForm source="about" />
+            <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-6 space-y-4">
+              <p className="text-xs font-bold uppercase tracking-wider t-accent">
+                Assisted Guidance
+              </p>
+              <h3 className="text-lg font-bold t-text">Talk to an Education Advisor</h3>
+              <p className="text-xs leading-relaxed t-muted">
+                Get impartial help shortlisting courses, comparing total costs and checking admission
+                eligibility timelines.
+              </p>
+              <GuidanceTrigger
+                label="Request Free Advisor Callback"
+                defaultTrack="General Guidance"
+                className="w-full justify-center"
+              />
+            </div>
           </div>
         </div>
       </section>

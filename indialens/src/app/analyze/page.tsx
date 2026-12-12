@@ -222,7 +222,7 @@ function RadioGroup({ options, value, onChange }: {
                 <div style={{ width: 8, height: 8, borderRadius: "50%", background: "#4F6EF7" }} />
               )}
             </div>
-            <span style={{ fontSize: 13, color: selected ? "#F0F0F5" : "#8B8BA7" }}>
+            <span style={{ fontSize: 13, color: selected ? "var(--text-primary)" : "var(--text-secondary)" }}>
               {opt.label}
             </span>
           </button>
@@ -275,7 +275,7 @@ function Section1({ data, update, errors }: { data: IntakeFormData; update: (k: 
           className="form-input form-select"
           value={data.twelfth_stream}
           onChange={(e) => update("twelfth_stream", e.target.value)}
-          style={{ background: "#0A0A0F", ...(errors.twelfth_stream ? { borderColor: "#EF4444" } : {}) }}
+          style={{ background: "var(--bg-input)", ...(errors.twelfth_stream ? { borderColor: "#EF4444" } : {}) }}
         >
           <option value="">Select stream...</option>
           <option>Science (PCM)</option>
@@ -427,7 +427,7 @@ function Section3({ data, update, errors }: { data: IntakeFormData; update: (k: 
           className="form-input form-select"
           value={data.home_state}
           onChange={(e) => update("home_state", e.target.value)}
-          style={{ background: "#0A0A0F", ...(errors.home_state ? { borderColor: "#EF4444" } : {}) }}
+          style={{ background: "var(--bg-input)", ...(errors.home_state ? { borderColor: "#EF4444" } : {}) }}
         >
           <option value="">Select your state...</option>
           {INDIAN_STATES.map((s) => (
@@ -624,7 +624,7 @@ function Section6({ data, update }: { data: IntakeFormData; update: (k: string, 
     <div className="space-y-8">
       {questions.map((q) => (
         <div key={q.key}>
-          <p style={{ fontSize: 15, fontWeight: 600, color: "#F0F0F5", marginBottom: 12, lineHeight: 1.5 }}>
+          <p style={{ fontSize: 15, fontWeight: 600, color: "var(--text-primary)", marginBottom: 12, lineHeight: 1.5 }}>
             {q.q}
           </p>
           <RadioGroup
@@ -987,7 +987,7 @@ export default function AnalyzePage() {
           </div>
           <h2
             className="font-display font-bold mb-3"
-            style={{ fontSize: 24, color: "#F0F0F5" }}
+            style={{ fontSize: 24, color: "var(--text-primary)" }}
           >
             Generating your report
           </h2>
@@ -1016,11 +1016,11 @@ export default function AnalyzePage() {
         <div className="mb-8">
           <h1
             className="font-display font-bold mb-2"
-            style={{ fontSize: 28, color: "#F0F0F5", letterSpacing: "-0.02em" }}
+            style={{ fontSize: 28, color: "var(--text-primary)", letterSpacing: "-0.02em" }}
           >
-            Your ROI Analysis
+            Degree ROI Calculator
           </h1>
-          <p style={{ fontSize: 14, color: "#8B8BA7" }}>
+          <p style={{ fontSize: 14, color: "var(--text-secondary)" }}>
             8 sections · ~3 minutes · personalized salary trajectories for your profile
           </p>
         </div>
@@ -1099,7 +1099,7 @@ export default function AnalyzePage() {
             <div>
               <h2
                 className="font-display font-semibold"
-                style={{ fontSize: 18, color: "#F0F0F5" }}
+                style={{ fontSize: 18, color: "var(--text-primary)" }}
               >
                 {SECTIONS[section - 1].label}
               </h2>

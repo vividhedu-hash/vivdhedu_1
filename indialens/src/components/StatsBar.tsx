@@ -56,14 +56,14 @@ export function StatsBar() {
             gap: 8,
           }}
         >
-          <div className="flex items-center gap-1.5" style={{ color: "#4A4A6A" }}>
+          <div className="flex items-center gap-1.5" style={{ color: "var(--text-tertiary)" }}>
             <Activity size={11} />
             <span style={{ fontSize: 11, letterSpacing: "0.02em" }}>
-              <span className="font-mono font-semibold" style={{ color: "#8B8BA7" }}>
+              <span className="font-mono font-semibold" style={{ color: "var(--text-secondary)" }}>
                 {isLoading ? "—" : programsIndexed !== null ? programsIndexed.toLocaleString() : "—"}
               </span>{" "}
               programs indexed ·{" "}
-              <span className="font-mono font-semibold" style={{ color: "#8B8BA7" }}>
+              <span className="font-mono font-semibold" style={{ color: "var(--text-secondary)" }}>
                 {isLoading ? "—" : dataPoints !== null
                   ? dataPoints >= 1_000_000
                     ? `${(dataPoints / 1_000_000).toFixed(2)}M`
@@ -71,7 +71,7 @@ export function StatsBar() {
                   : "—"}
               </span>{" "}
               data points ·{" "}
-              <span className="font-mono font-semibold" style={{ color: "#8B8BA7" }}>
+              <span className="font-mono font-semibold" style={{ color: "var(--text-secondary)" }}>
                 {isLoading ? "—" : medianRoi !== null ? `${medianRoi}` : "—"}
               </span>{" "}
               median ROI score
