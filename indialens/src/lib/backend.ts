@@ -43,7 +43,7 @@ export function getBackendUrl(): string | null {
 export function allowMockFallback(): boolean {
   if (process.env.ALLOW_MOCK_FALLBACK === "1") return true;
   if (process.env.ALLOW_MOCK_FALLBACK === "0") return false;
-  return process.env.NODE_ENV !== "production";
+  return !getBackendUrl() || process.env.NODE_ENV !== "production";
 }
 
 /**
