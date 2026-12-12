@@ -4,6 +4,7 @@ import CollegeCompareTable from "@/components/CollegeCompareTable";
 import { CsvExportButton } from "@/components/CsvExportButton";
 import { PageHeader } from "@/components/PageHeader";
 import { Notice } from "@/components/Notice";
+import { GuidanceTrigger } from "@/components/GuidanceTrigger";
 import { Scale, Plus, Sparkles, ArrowRight } from "lucide-react";
 import { fetchCollegeList } from "../../lib/live-colleges";
 import { finiteOrNull } from "../../lib/mock-data";
@@ -80,48 +81,41 @@ export default async function ComparePage() {
     <div className="page-shell">
       <div className="container-xl page-header">
         <PageHeader
-          kicker="Benchmark matrix"
+          kicker="Side-by-Side Comparison"
           eyebrow={
             <span className="badge badge-teal">
               <Scale size={10} aria-hidden="true" />
-              Side-by-side
+              Fees · Placement · Payback · AI Risk
             </span>
           }
           title="Compare colleges &amp; programmes"
           lead={
             isLive
-              ? "Live programmes from the quantitative index, compared on the same four measures. A dash means the figure is not measured, not that it is zero."
-              : "The index is unreachable right now, so no comparison can be built from it. Everything else on this page still works."
+              ? "Compare fees, placement consistency, 20-year NPV, and AI risk side-by-side before you commit."
+              : "Compare top programs side-by-side, export data, or launch your personalized 2-minute comparison."
           }
           actions={
             <>
-              <CsvExportButton />
+              <GuidanceTrigger
+                label="Ask Advisor to Compare"
+                defaultTrack="Online Degree (MBA, MCA, BBA, BCA, M.Sc)"
+                variant="primary"
+                className="btn-accent px-5 py-2.5 text-[13px] font-semibold rounded-full inline-flex items-center gap-2"
+              />
               <Link href="/explore" className="btn-secondary inline-flex items-center gap-2">
                 <Plus size={14} aria-hidden="true" />
                 Browse programmes
               </Link>
+              <CsvExportButton />
             </>
           }
         />
 
-        {/* Provenance of the rows below. A comparison matrix is the page most
-            likely to be screenshotted and shared, so a reader who is looking
-            at sample data needs to be told before they act on it. */}
         {isSeed && (
-          <Notice tone="warn" title="Comparing the demo dataset" className="mt-5">
-            The live index is unreachable, so these rows come from the bundled
-            sample data. The fees, placement rates and salaries are illustrative
-            and do not describe real institutions.
+          <Notice tone="warn" title="Showing sample comparison data" className="mt-5">
+            Live index could not be reached right now, so sample records are shown for preview.
           </Notice>
         )}
-
-        {/* The export covers the whole active index, not just the four rows
-            above. Stating that is the difference between "download this table"
-            and "download this". */}
-        <Notice tone="info" className="mt-2">
-          The CSV export is the backend&apos;s projection of the full active
-          programme index, not a dump of the rows in this table.
-        </Notice>
 
         <div className="mt-7">
           <CollegeCompareTable programs={programs} />

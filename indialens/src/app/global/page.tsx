@@ -14,6 +14,7 @@ import {
   FilterX,
 } from "lucide-react";
 import { EmptyState } from "@/components/EmptyState";
+import { GuidanceTrigger } from "@/components/GuidanceTrigger";
 import { NO_DATA, finiteOrNull } from "@/lib/mock-data";
 import { PageHeader, SectionHeader } from "@/components/PageHeader";
 import { Notice, UnmeasuredNote } from "@/components/Notice";
@@ -296,15 +297,23 @@ export default function GlobalDegreesPage() {
     <div className="page-shell">
       <div className="container-xl page-header">
         <PageHeader
-          kicker="Cross-border actuarial valuation hub · Section 10"
+          kicker="Study Abroad & Global ROI"
           eyebrow={
             <span className="badge badge-rose">
               <Globe size={10} aria-hidden="true" />
-              Engine-priced · 20-year NPV
+              US · Germany · Singapore · 20-Year NPV
             </span>
           }
-          title="Global Degree Valuation & Visa Arbitrage"
-          lead="Each programme below is priced by the server-side engine: 20-year cross-border net present value, STEM OPT H-1B retention probability, and city-level cost-of-living tax drag. Where a programme has not been valued, this page says so instead of estimating."
+          title="Compare Global Degrees, Tuition &amp; Visa Odds"
+          lead="Evaluate international master's and MBA programs across tuition, living cost, visa survival probability, and 20-year net earnings in INR."
+          actions={
+            <GuidanceTrigger
+              label="Get Study Abroad Guidance"
+              defaultTrack="Portfolio Building & Study Abroad"
+              variant="secondary"
+              className="btn-secondary"
+            />
+          }
         >
           {/* Actuarial KPI ribbon — every figure is a live registry value or a
               median over registry rows. FX comes from the engine's own rate

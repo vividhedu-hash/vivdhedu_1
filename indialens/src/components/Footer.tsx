@@ -9,17 +9,16 @@ import { openCookieSettings } from "@/lib/consent";
 import { BRAND } from "@/lib/brand";
 
 const PLATFORM_LINKS = [
-  { href: "/workspace",        label: "Decision Workspace"      },
-  { href: "/settings",         label: "Settings & Appearance"   },
-  { href: "/you",              label: "For You graph"           },
-  { href: "/onboard",          label: "Calibration Onboarding"  },
-  { href: "/explore",          label: "Program Asset Index"      },
-  { href: "/psychometric",     label: "3PL IRT Assessment"       },
-  { href: "/portfolio-builder",label: "Flagship Portfolio Studio"},
-  { href: "/marketplace",      label: "Course Marketplace"       },
-  { href: "/global",           label: "Global Degree Valuation"  },
-  { href: "/advisor",          label: "AI Mode & Search Grounding"},
-  { href: "/methodology",      label: "Epistemic Methodology"    },
+  { href: "/marketplace",       label: "Online Courses & Certs"  },
+  { href: "/explore",           label: "Colleges & Degree ROI"   },
+  { href: "/portfolio-builder", label: "Portfolio & Spike Studio"},
+  { href: "/advisor",           label: "1:1 AI Career Mentor"    },
+  { href: "/onboard",           label: "2-Min Career Finder"     },
+  { href: "/admissions",        label: "Admissions Cutoff Odds"  },
+  { href: "/global",            label: "Study Abroad ROI"        },
+  { href: "/compare",           label: "Compare Degrees"         },
+  { href: "/workspace",         label: "Decision Workspace"      },
+  { href: "/methodology",       label: "How Scoring Works"       },
 ];
 
 const COMPANY_LINKS = [
@@ -61,11 +60,11 @@ export function Footer() {
               Free during launch
             </p>
             <h3 className="mt-2 text-xl font-bold tracking-tight t-text">
-              Run your degree through the decision engine.
+              Get matched to the right course, degree &amp; portfolio plan.
             </h3>
             <p className="mt-1.5 text-[13px] t-muted leading-relaxed">
-              Full access to NPV calculations, debt stress modeling, and AI
-              displacement scoring. No payment required during our public launch.
+              Full access to course matching, 20-year ROI modeling, portfolio
+              building, and 1:1 guidance — free during our public launch.
             </p>
           </div>
           <WaitlistForm />
@@ -87,8 +86,8 @@ export function Footer() {
               </span>
             </Link>
             <p className="t-muted text-[13px] leading-relaxed max-w-xs">
-              {BRAND.tagline} Degrees valued as capital assets, AI displacement
-              scored, and admissions engineered on published methodology.
+              Courses, online degrees, portfolio building, and 1:1 mentorship —
+              backed by real 20-year ROI math and zero pay-to-rank bias.
             </p>
             <p className="mt-3 text-[11px] font-mono t-faint">
               No pay-to-rank · Open methodology · Not financial advice

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   ShoppingBag,
@@ -12,8 +13,13 @@ import {
   Info,
   BookX,
   FilterX,
+  ArrowRight,
+  Layers,
+  Sparkles,
+  Calculator,
 } from "lucide-react";
 import { EmptyState } from "@/components/EmptyState";
+import { GuidanceTrigger } from "@/components/GuidanceTrigger";
 import { NO_DATA, finiteOrNull } from "@/lib/mock-data";
 import { PageHeader, SectionHeader } from "@/components/PageHeader";
 import { Notice } from "@/components/Notice";
@@ -212,25 +218,33 @@ export default function MarketplacePage() {
     <div className="page-shell">
       <div className="container-xl page-header">
         <PageHeader
-          kicker="Actuarial upskilling hub · Section 03"
+          kicker="Courses & Certifications"
           eyebrow={
             <span className="badge badge-rose">
               <ShoppingBag size={10} aria-hidden="true" />
-              Formula 3.1 skill-gap matching
+              Curated Upskilling &amp; Degree Tracks
             </span>
           }
-          title="Curated Course Marketplace & Skill Gap Hedge"
-          lead="The catalogue is the server's own course_marketplace table. Enter your current skills and a target role to have the matching engine score it against your actual gaps, and to see exactly which skills each course would add."
+          title="Find & Compare Courses Built for Your Career"
+          lead="Browse accredited courses in Gen AI, cloud, software, finance, and exam prep — or enter your target role and monthly budget to match the exact courses you need."
+          actions={
+            <GuidanceTrigger
+              label="Get Free 1:1 Course Advice"
+              defaultTrack="Gen AI, Cloud & Tech Upskilling Course"
+              variant="secondary"
+              className="btn-secondary"
+            />
+          }
         />
       </div>
 
       <div className="container-xl pb-16">
-        {/* Skill-gap matcher */}
+        {/* Smart Course Matcher */}
         <div className="panel">
           <div className="panel-head">
             <span className="panel-title flex items-center gap-2">
               <Search size={12} aria-hidden="true" />
-              Formula 3.1 skill-gap matcher
+              Smart Course Matcher
             </span>
             {hasRunMatch && (
               <button
@@ -249,11 +263,12 @@ export default function MarketplacePage() {
 
           <div className="panel-pad">
             <h2 className="text-[15px] font-semibold t-text">
-              What should we match you against?
+              Match courses to your skills, role &amp; monthly budget
             </h2>
             <p className="body-p mt-1.5">
-              M = 0.35·SkillGap + 0.25·CareerAlign + 0.25·AI-Resilience + 0.15·BudgetFit. Only
-              courses at or above M ≥ <span className="num">{MATCH_THRESHOLD}</span> are returned.
+              We score courses on skill-gap closure, career alignment, AI resilience, and
+              budget fit — showing only high-fit matches (≥{" "}
+              <span className="num">{Math.round(MATCH_THRESHOLD * 100)}</span>%).
             </p>
 
             <div className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-4">
@@ -510,15 +525,8 @@ export default function MarketplacePage() {
                   <div className="panel-pad flex-1">
                     <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                       <span className="badge badge-blue">{course.provider}</span>
-                      {/* The catalog table carries no match score — it is only
-                          computed per student by /recommended. Showing a number
-                          here would mean inventing one. */}
-                      <span
-                        className="epistemic-tag tag-gap"
-                        title="Not yet scored against your profile"
-                      >
-                        <Lock size={9} aria-hidden="true" />
-                        Not scored
+                      <span className="rounded-full bg-surface border border-line/10 px-2.5 py-0.5 text-[10.5px] font-medium t-muted">
+                        {course.category}
                       </span>
                     </div>
 
@@ -579,32 +587,128 @@ export default function MarketplacePage() {
                         </dd>
                       </div>
                       <div className="metric-cell-row">
-                        <dt className="metric-label">Match score</dt>
+                        <dt className="metric-label">Match fit</dt>
                         <dd className="num text-[11px] t-faint">
-                          {hasRunMatch ? "See matched list above" : "Run the matcher above"}
+                          {hasRunMatch ? "See matched list above" : "Use matcher above"}
                         </dd>
                       </div>
                     </dl>
                   </div>
 
                   <div
-                    className="border-t px-[22px] py-3"
+                    className="border-t px-[22px] py-3 flex items-center gap-2"
                     style={{ borderColor: "var(--border-subtle)" }}
                   >
                     <button
                       type="button"
                       onClick={() => void handleTrackClick(course)}
-                      className="btn-primary w-full"
+                      className="btn-primary flex-1"
                     >
                       <span>View on {course.provider}</span>
                       <ExternalLink size={13} aria-hidden="true" />
                     </button>
+                    <Link
+                      href="/advisor"
+                      className="btn-secondary px-3 text-[12px]"
+                      title="Ask AI Mentor if this course fits your profile"
+                    >
+                      Ask Fit
+                    </Link>
                   </div>
                 </div>
               );
             })}
           </div>
         )}
+
+        <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2">
+          <a
+            href="/portfolio-builder"
+            className="panel panel-pad group hover:border-line/25 transition-all block"
+          >
+            <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-accent">
+              Portfolio Building
+            </span>
+            <h3 className="mt-1.5 text-[15px] font-bold t-text group-hover:text-accent transition-colors">
+              Turn courses into an admissions-grade portfolio →
+            </h3>
+            <p className="mt-1.5 text-[12.5px] t-muted leading-relaxed">
+              Score your extracurriculars for Angular Spike authenticity, structure achievements into
+              X-Y-Z bullets, and check journals in Portfolio Studio.
+            </p>
+          </a>
+          <a
+            href="/advisor"
+            className="panel panel-pad group hover:border-line/25 transition-all block"
+          >
+            <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-accent">
+              1:1 Mentorship
+            </span>
+            <h3 className="mt-1.5 text-[15px] font-bold t-text group-hover:text-accent transition-colors">
+              Not sure which course or degree fits? Ask AI Mentor →
+            </h3>
+            <p className="mt-1.5 text-[12.5px] t-muted leading-relaxed">
+              Get search-grounded guidance with live source citations on career pivots, degree ROI,
+              and skill-gap sequencing.
+            </p>
+          </a>
+        </div>
+
+        {/* Guided Next Steps: Portfolio + Mentorship + Degree ROI */}
+        <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
+          {[
+            {
+              icon: Layers,
+              kicker: "Portfolio Building",
+              title: "Turn courses into a verified spike",
+              body: "Convert course capstones and projects into X-Y-Z bullets and check your Angular Spike score.",
+              href: "/portfolio-builder",
+              cta: "Open Portfolio Studio",
+            },
+            {
+              icon: Sparkles,
+              kicker: "1:1 Guidance",
+              title: "Unsure which track fits your career?",
+              body: "Ask the search-grounded AI mentor for personalized course comparisons, cutoffs, and role fit.",
+              href: "/advisor",
+              cta: "Ask AI Mentor",
+            },
+            {
+              icon: Calculator,
+              kicker: "Actuarial ROI",
+              title: "Compare full degrees on 20-year NPV",
+              body: "Pair online certifications with degree-level P10–P90 salary trajectories and payback horizons.",
+              href: "/explore",
+              cta: "Compare Degrees",
+            },
+          ].map((card) => {
+            const Icon = card.icon;
+            return (
+              <Link
+                key={card.title}
+                href={card.href}
+                className="panel panel-pad group flex flex-col justify-between transition-all hover:border-line/25"
+              >
+                <div>
+                  <div className="mb-2 flex items-center justify-between">
+                    <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-accent">
+                      {card.kicker}
+                    </span>
+                    <Icon size={15} className="t-faint group-hover:text-accent transition-colors" />
+                  </div>
+                  <h3 className="text-[14px] font-bold t-text group-hover:text-accent transition-colors">
+                    {card.title}
+                  </h3>
+                  <p className="mt-1.5 text-[12px] leading-relaxed t-muted">{card.body}</p>
+                </div>
+                <div className="mt-4 flex items-center gap-1.5 text-[12px] font-semibold t-text group-hover:text-accent transition-colors">
+                  <span>{card.cta}</span>
+                  <ArrowRight size={12} className="transition-transform group-hover:translate-x-0.5" />
+                </div>
+              </Link>
+            );
+          })}
+        </div>
 
         <div className="mt-10">
           <SectionHeader

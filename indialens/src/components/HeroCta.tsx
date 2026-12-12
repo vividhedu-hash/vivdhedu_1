@@ -19,10 +19,10 @@ export function HeroCta() {
           <ArrowRight size={15} />
         </Link>
         <Link
-          href="/explore"
+          href="/marketplace"
           className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-line/10 bg-transparent px-7 py-3.5 text-[15px] font-medium text-ink transition-all hover:border-line/25 hover:bg-overlay/50 active:scale-[0.98] sm:w-auto"
         >
-          Browse programs
+          Explore courses &amp; degrees
         </Link>
       </div>
     );
@@ -38,10 +38,10 @@ export function HeroCta() {
         <ArrowRight size={15} />
       </Link>
       <Link
-        href="/explore"
+        href="/marketplace"
         className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-line/10 bg-transparent px-7 py-3.5 text-[15px] font-medium text-ink transition-all hover:border-line/25 hover:bg-overlay/50 active:scale-[0.98] sm:w-auto"
       >
-        Browse programs
+        Explore courses &amp; degrees
       </Link>
     </div>
   );

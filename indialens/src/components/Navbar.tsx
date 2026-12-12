@@ -37,17 +37,20 @@ type NavLink = {
 };
 
 const NAV_LINKS: NavLink[] = [
-  { href: "/explore",      label: "Explore",      icon: <Compass size={13} />,      desc: "College & program index",     priority: 1 },
-  { href: "/admissions",   label: "Admissions",   icon: <GraduationCap size={13} />, desc: "Odds from stored cutoffs",    priority: 2 },
-  { href: "/workspace",    label: "Workspace",    icon: <Zap size={13} />,          desc: "Your decision OS",            priority: 3, highlight: true, requiresAuth: true },
-  { href: "/pricing",      label: "Pricing",      icon: <TagIcon />,               desc: "Free during launch",         priority: 4 },
-  { href: "/you",          label: "For You",      icon: <Fingerprint size={13} />, desc: "Your interest graph",        priority: 5 },
-  { href: "/marketplace",  label: "Marketplace",  icon: <ShoppingBag size={13} />,  desc: "Matched courses & programs",  priority: 6 },
-  { href: "/advisor",      label: "AI Mode",      icon: <Sparkles size={13} />,    desc: "Google AI Mode + Tavily grounding",   priority: 7 },
-  { href: "/psychometric", label: "Psychometric", icon: <Brain size={13} />,        desc: "IRT adaptive diagnostic",     priority: 8, requiresAuth: true },
-  { href: "/career-trajectory", label: "Career path", icon: <Route size={13} />,   desc: "Markov state distribution",   priority: 9 },
-  { href: "/job-security", label: "Job security", icon: <Shield size={13} />,      desc: "AI exposure by profession",   priority: 10 },
-  { href: "/settings",     label: "Settings",     icon: <Settings size={13} />,    desc: "Theme & preferences",         priority: 11 },
+  { href: "/marketplace",       label: "Courses",          icon: <ShoppingBag size={13} />,   desc: "Online degrees, Gen AI & certs",  priority: 1 },
+  { href: "/explore",           label: "Colleges & ROI",   icon: <Compass size={13} />,       desc: "Compare fees & 20-year payback",  priority: 2 },
+  { href: "/portfolio-builder", label: "Portfolio",        icon: <GraduationCap size={13} />, desc: "Build projects & admissions spike", priority: 3 },
+  { href: "/advisor",           label: "AI Mentor",        icon: <Sparkles size={13} />,      desc: "1:1 guidance with live citations", priority: 4 },
+  { href: "/workspace",         label: "Decision Workspace", icon: <Zap size={13} />,         desc: "Your saved roadmap & ROI cockpit", priority: 5, highlight: true, requiresAuth: true },
+  { href: "/admissions",        label: "Admissions Odds",  icon: <GraduationCap size={13} />, desc: "Cutoff probabilities by exam",    priority: 6 },
+  { href: "/global",            label: "Study Abroad",     icon: <Compass size={13} />,       desc: "US, Germany & Singapore degree ROI", priority: 7 },
+  { href: "/compare",           label: "Compare Programs", icon: <Zap size={13} />,           desc: "Side-by-side ROI & outcome diff", priority: 8 },
+  { href: "/psychometric",      label: "Career Fit Test",  icon: <Brain size={13} />,         desc: "Adaptive strengths & trait fit",  priority: 9, requiresAuth: true },
+  { href: "/career-trajectory", label: "Career Paths",     icon: <Route size={13} />,         desc: "Long-term role transitions",      priority: 10 },
+  { href: "/job-security",      label: "AI Job Safety",    icon: <Shield size={13} />,        desc: "Automation exposure by career",   priority: 11 },
+  { href: "/you",               label: "For You",          icon: <Fingerprint size={13} />,   desc: "Your personal interest profile",  priority: 12 },
+  { href: "/pricing",           label: "Pricing",          icon: <TagIcon />,                 desc: "Free during launch",              priority: 13 },
+  { href: "/settings",          label: "Settings",         icon: <Settings size={13} />,      desc: "Theme & preferences",             priority: 14 },
 ];
 
 /** Shown in the bar from `md` up; everything else collapses into "More". */
@@ -115,11 +118,8 @@ export function Navbar() {
             <div className="w-6 h-6 rounded-md bg-accent flex items-center justify-center font-bold text-white text-[12px] shadow-xs group-hover:scale-105 transition-transform">
               V
             </div>
-            <span className="font-semibold tracking-tight text-[14px] t-text">
+            <span className="font-semibold tracking-tight text-[15px] t-text">
               {BRAND.name}
-            </span>
-            <span className="hidden sm:inline font-mono text-[9px] font-bold uppercase tracking-wider text-accent border border-rose-500/20 bg-rose-500/10 px-1.5 py-0.5 rounded-full">
-              Beta
             </span>
           </Link>
 
@@ -174,7 +174,7 @@ export function Navbar() {
                   ].join(" ")}
                 >
                   <MoreHorizontal size={14} className={moreIsActive ? "text-accent" : "t-faint"} />
-                  <span>More</span>
+                  <span>Tools</span>
                   <ChevronDown
                     size={11}
                     className={`t-faint transition-transform duration-150 ${moreOpen ? "rotate-180" : ""}`}
@@ -224,34 +224,18 @@ export function Navbar() {
             )}
           </div>
 
-          {/* ── Right: Search + AI Slide + Theme + Auth + CTA ── */}
+          {/* ── Right: Search + Theme + Auth + CTA ── */}
           <div className="hidden md:flex items-center gap-2 shrink-0 whitespace-nowrap">
-            {/* Quick Command Search (Cmd+K) button */}
+            {/* Quick Search button */}
             <button
               onClick={() => {
                 window.dispatchEvent(new KeyboardEvent("keydown", { key: "k", metaKey: true }));
               }}
-              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-line/15 bg-surface hover:bg-elevated text-ink-2 hover:text-ink text-xs font-mono transition-all cursor-pointer shadow-2xs"
-              title="Search programs, simulations, or tools (⌘K)"
-              aria-label="Search programs and tools"
+              className="flex items-center justify-center w-8 h-8 rounded-full border border-line/15 bg-surface hover:bg-elevated text-ink-2 hover:text-ink transition-all cursor-pointer"
+              title="Search courses, colleges, or tools (⌘K)"
+              aria-label="Search courses, colleges, and tools"
             >
-              <Search size={13} className="text-ink-3" />
-              <span className="hidden xl:inline text-[12px] font-sans">Search</span>
-              <kbd className="text-[10px] bg-chip px-1.5 py-0.5 rounded border border-line/10 text-ink-3">⌘K</kbd>
-            </button>
-
-            {/* AI Slide Quick Toggle */}
-            <button
-              onClick={() => {
-                window.dispatchEvent(new CustomEvent("open-ai-slide", { detail: {} }));
-              }}
-              className="hidden lg:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-teal-500/30 bg-teal-500/10 hover:bg-teal-500/20 text-teal-600 dark:text-teal-400 text-[12px] font-medium transition cursor-pointer"
-              title="Open Google AI Slide Mode (⌘J)"
-              aria-label="Open AI Mode Slide"
-            >
-              <Sparkles size={12} className="text-teal-500" />
-              <span>AI Slide</span>
-              <kbd className="text-[10px] bg-teal-500/15 px-1 rounded border border-teal-500/20 font-mono">⌘J</kbd>
+              <Search size={14} />
             </button>
 
             <ThemeToggle />
@@ -311,9 +295,9 @@ export function Navbar() {
             ) : (
               <Link
                 href="/onboard"
-                className="btn-accent px-4 py-1.5 text-[13px] shadow-sm transition-all cursor-pointer whitespace-nowrap flex-shrink-0"
+                className="btn-accent px-4 py-1.5 text-[12.5px] font-semibold shadow-sm transition-all cursor-pointer whitespace-nowrap flex-shrink-0 rounded-full"
               >
-                Get started
+                Compare in 2 mins
               </Link>
             )}
           </div>

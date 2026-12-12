@@ -2,9 +2,11 @@
 
 import { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
-import { Search, Lock, RefreshCw, SearchX } from "lucide-react";
+import { Search, Lock, RefreshCw, SearchX, LayoutGrid, List, ArrowRight } from "lucide-react";
 import { EmptyState } from "@/components/EmptyState";
 import { Notice } from "@/components/Notice";
+import { CollegeCard } from "@/components/CollegeCard";
+import { GuidanceTrigger } from "@/components/GuidanceTrigger";
 import type { CollegeDegreeRecord, DegreeField } from "@/lib/mock-data";
 import { finiteOrNull, compareNullableAsc, compareNullableDesc, NO_DATA } from "@/lib/mock-data";
 import { GroundedAnswer } from "@/components/GroundedAnswer";
@@ -73,6 +75,7 @@ export default function ExplorePage() {
   const [search,      setSearch]      = useState("");
   const [fieldFilter, setFieldFilter] = useState("");
   const [sortBy,      setSortBy]      = useState("score-desc");
+  const [viewMode,    setViewMode]    = useState<"cards" | "table">("cards");
   const [live, setLive] = useState<GroundedPayload | null>(null);
   const [liveState, setLiveState] = useState<"idle" | "loading" | "ready" | "unavailable">("idle");
   const [liveNote, setLiveNote] = useState("");
@@ -229,76 +232,131 @@ export default function ExplorePage() {
     <div className="min-h-screen bg-bg text-ink pb-24">
 
       {/* Header */}
-      <div className="container-xl pt-14 pb-10">
-        <p className="kicker-web mb-4">Program Asset Index</p>
-        <h1 className="text-[clamp(2rem,4vw,3rem)] font-bold tracking-tight text-ink mb-3">
-          India&apos;s degrees, priced as financial assets.
+      <div className="container-xl pt-12 pb-8">
+        <p className="kicker-web mb-3">Colleges &amp; Degree ROI</p>
+        <h1 className="text-[clamp(1.9rem,4vw,2.9rem)] font-bold tracking-tight text-ink mb-3">
+          Compare colleges &amp; degrees by real 20-year return.
         </h1>
-        <p className="text-ink-2 text-sm max-w-xl mb-8 leading-relaxed">
-          Every programme we have live data for, ranked by composite ROI, AI displacement risk,
-          and 20-year placement trajectory. Where a source has not published a figure, the index
-          says so rather than estimating one.
+        <p className="text-ink-2 text-[14.5px] max-w-2xl mb-6 leading-relaxed">
+          Browse accredited programmes ranked by total return, placement
+          consistency, tuition, and AI-resilience — with zero paid rankings.
         </p>
-        {/* The lead above describes the index in general terms, which stays true
-            even when it is unreachable. This notice covers the specific
-            "right now" case, where rows on screen would be the sample
-            dataset. The old code had no way to say this: the list arrived from
-            MOCK_DATA with no provenance reaching the component. */}
         {data.length > 0 && jsonSource === "mock" && (
           <Notice
             tone="warn"
-            title="Showing the sample dataset, not live data"
+            title="Showing the sample dataset"
             className="max-w-2xl mb-6"
           >
-            The live index could not be reached. The programmes below come from
-            the bundled demo data and do not describe real institutions.
+            Live index could not be reached right now, so sample records are shown
+            for preview.
           </Notice>
         )}
-        <Link href="/analyze" className="btn-primary inline-flex">
-          Analyze a specific degree
-        </Link>
+        <div className="flex flex-wrap items-center gap-3">
+          <GuidanceTrigger
+            label="Get 1:1 Shortlist Help"
+            defaultTrack="Online Degree (MBA, MCA, BBA, BCA, M.Sc)"
+            variant="primary"
+            className="btn-accent px-5 py-2.5 text-[13px] font-semibold rounded-full inline-flex items-center gap-2"
+          />
+          <Link href="/analyze" className="btn-secondary rounded-full px-5 py-2.5 text-[13px]">
+            Analyze a specific degree
+          </Link>
+          <Link href="/compare" className="btn-ghost text-[13px]">
+            Side-by-side compare →
+          </Link>
+        </div>
       </div>
 
       {/* Sticky filter bar */}
-      <div className="sticky top-[58px] z-10 bg-bg/95 backdrop-blur-xl border-b border-line/10 py-3.5">
-        <div className="container-xl flex flex-wrap md:flex-nowrap items-center gap-3">
-          <div className="relative flex-1 min-w-[200px]">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-3" size={15} />
-            <input
-              type="text"
-              placeholder="Search institutions, programs, or cities…"
-              className="form-input pl-9 text-[13px]"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-            />
+      <div className="sticky top-[56px] z-10 bg-bg/95 backdrop-blur-xl border-y border-line/10 py-3.5">
+        <div className="container-xl space-y-3">
+          <div className="flex flex-wrap md:flex-nowrap items-center gap-3">
+            <div className="relative flex-1 min-w-[200px]">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-3" size={15} />
+              <input
+                type="text"
+                placeholder="Search colleges, degrees, or cities…"
+                className="form-input pl-9 text-[13px]"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+              />
+            </div>
+
+            <select
+              className="form-input form-select text-[13px] w-auto"
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value)}
+              aria-label="Sort programs"
+            >
+              <option value="score-desc">Highest ROI Score</option>
+              <option value="score-asc">Lowest ROI Score</option>
+              <option value="tuition-asc">Lowest Tuition</option>
+              <option value="tuition-desc">Highest Tuition</option>
+            </select>
+
+            <div className="hidden md:flex items-center rounded-xl border border-line/10 bg-surface p-1">
+              <button
+                type="button"
+                onClick={() => setViewMode("cards")}
+                aria-pressed={viewMode === "cards"}
+                className={[
+                  "inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[12px] font-medium transition-colors",
+                  viewMode === "cards" ? "bg-elevated text-ink shadow-2xs" : "text-ink-3 hover:text-ink",
+                ].join(" ")}
+              >
+                <LayoutGrid size={13} /> Cards
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode("table")}
+                aria-pressed={viewMode === "table"}
+                className={[
+                  "inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[12px] font-medium transition-colors",
+                  viewMode === "table" ? "bg-elevated text-ink shadow-2xs" : "text-ink-3 hover:text-ink",
+                ].join(" ")}
+              >
+                <List size={13} /> Table
+              </button>
+            </div>
+
+            {!isLoading && (
+              <span className="text-[11px] text-ink-3 font-mono whitespace-nowrap">
+                {filteredData.length} program{filteredData.length === 1 ? "" : "s"}
+              </span>
+            )}
           </div>
 
-          <select
-            className="form-input form-select text-[13px] w-auto"
-            value={fieldFilter}
-            onChange={(e) => setFieldFilter(e.target.value)}
-          >
-            <option value="">All Fields</option>
-            {uniqueFields.map((f) => (
-              <option key={f} value={f}>{FIELD_LABELS[f] ?? f}</option>
-            ))}
-          </select>
-
-          <select
-            className="form-input form-select text-[13px] w-auto"
-            value={sortBy}
-            onChange={(e) => setSortBy(e.target.value)}
-          >
-            <option value="score-desc">Highest Score</option>
-            <option value="score-asc">Lowest Score</option>
-            <option value="tuition-asc">Lowest Tuition</option>
-            <option value="tuition-desc">Highest Tuition</option>
-          </select>
-
-          {!isLoading && (
-            <span className="text-[11px] text-ink-3 font-mono whitespace-nowrap">
-              {filteredData.length} program{filteredData.length === 1 ? "" : "s"}
-            </span>
+          {/* Clickable field pills */}
+          {uniqueFields.length > 0 && (
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+              <button
+                type="button"
+                onClick={() => setFieldFilter("")}
+                className={[
+                  "flex-shrink-0 rounded-full px-3.5 py-1 text-[12px] font-medium border transition-colors",
+                  fieldFilter === ""
+                    ? "bg-ink text-elevated border-ink"
+                    : "bg-surface text-ink-2 border-line/10 hover:text-ink",
+                ].join(" ")}
+              >
+                All Fields
+              </button>
+              {uniqueFields.map((f) => (
+                <button
+                  key={f}
+                  type="button"
+                  onClick={() => setFieldFilter(fieldFilter === f ? "" : f)}
+                  className={[
+                    "flex-shrink-0 rounded-full px-3.5 py-1 text-[12px] font-medium border transition-colors",
+                    fieldFilter === f
+                      ? "bg-ink text-elevated border-ink"
+                      : "bg-surface text-ink-2 border-line/10 hover:text-ink",
+                  ].join(" ")}
+                >
+                  {FIELD_LABELS[f] ?? f}
+                </button>
+              ))}
+            </div>
           )}
         </div>
       </div>
@@ -353,107 +411,88 @@ export default function ExplorePage() {
           </div>
         ) : (
           <>
-            {/* Desktop table */}
-            <div className="hidden md:block overflow-x-auto bg-surface border border-line/10 rounded-2xl">
-              <table className="data-table w-full">
-                <thead>
-                  <tr>
-                    <th className="p-4 text-left rounded-tl-2xl">Rank</th>
-                    <th className="p-4 text-left">Institution & Program</th>
-                    <th className="p-4 text-left">Score</th>
-                    <th className="p-4 text-left">AI Risk</th>
-                    <th className="p-4 text-left">Placement</th>
-                    <th className="p-4 text-left">Tuition</th>
-                    <th className="p-4 text-left rounded-tr-2xl">Audit</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {filteredData.map((item, index) => {
-                    const badgeClass =
-                      item.meta.aiRiskLabel === "Low"    ? "badge-green" :
-                      item.meta.aiRiskLabel === "Medium" ? "badge-amber" : "badge-red";
+            {/* Card Grid View (Default — clean, scannable) */}
+            {viewMode === "cards" && (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                {filteredData.map((item, index) => (
+                  <CollegeCard key={item.id} record={item} rank={index + 1} />
+                ))}
+              </div>
+            )}
 
-                    const composite = finiteOrNull(item.roi.compositeScore);
-                    const scoreTone = scoreToneClass(composite);
-                    const placement = placementPct(item);
-                    const tuition = tuitionInr(item);
+            {/* Desktop table (Optional toggle) */}
+            {viewMode === "table" && (
+              <div className="hidden md:block overflow-x-auto bg-surface border border-line/10 rounded-2xl">
+                <table className="data-table w-full">
+                  <thead>
+                    <tr>
+                      <th className="p-4 text-left rounded-tl-2xl">Rank</th>
+                      <th className="p-4 text-left">Institution &amp; Program</th>
+                      <th className="p-4 text-left">Score</th>
+                      <th className="p-4 text-left">AI Risk</th>
+                      <th className="p-4 text-left">Placement</th>
+                      <th className="p-4 text-left">Tuition</th>
+                      <th className="p-4 text-left rounded-tr-2xl">Details</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {filteredData.map((item, index) => {
+                      const badgeClass =
+                        item.meta.aiRiskLabel === "Low"    ? "badge-green" :
+                        item.meta.aiRiskLabel === "Medium" ? "badge-amber" : "badge-red";
 
-                    return (
-                      <tr key={item.id} className="transition-colors hover:bg-elevated/[0.03]">
-                        <td className="p-4 font-mono text-ink-3 text-[12px]">{index + 1}</td>
-                        <td className="p-4">
-                          <Link href={`/college/${item.id}`} className="hover:text-ink transition group">
-                            <div className="font-semibold text-ink text-[13px]">{item.college.shortName}</div>
-                            <div className="text-[12px] text-ink-2 mt-0.5">{item.degree.shortName}</div>
-                          </Link>
-                        </td>
-                        <td className="p-4">
-                          {/* `.toFixed()` on a null score would throw; the dash
-                              is the honest answer, not "0.0". */}
-                          <span className={`font-mono font-bold text-[13px] ${scoreTone}`}>
-                            {composite == null ? NO_DATA : composite.toFixed(1)}
-                          </span>
-                        </td>
-                        <td className="p-4">
-                          <span className={`badge ${badgeClass}`}>{item.meta.aiRiskLabel}</span>
-                        </td>
-                        <td className="p-4 font-mono text-ink-2 text-[13px]">
-                          {placement == null ? NO_DATA : `${placement}%`}
-                        </td>
-                        <td className="p-4 font-mono text-ink-2 text-[13px]">
-                          {tuition == null ? NO_DATA : `₹${(tuition / 100000).toFixed(1)}L`}
-                        </td>
-                        <td className="p-4">
-                          <Lock size={14} className="text-ink-3" />
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
+                      const composite = finiteOrNull(item.roi.compositeScore);
+                      const scoreTone = scoreToneClass(composite);
+                      const placement = placementPct(item);
+                      const tuition = tuitionInr(item);
 
-            {/* Mobile cards */}
-            <div className="md:hidden grid gap-3 grid-cols-1 sm:grid-cols-2">
-              {filteredData.map((item, index) => {
-                const composite = finiteOrNull(item.roi.compositeScore);
-                const scoreTone = scoreToneClass(composite);
-                const placement = placementPct(item);
-                const tuition = tuitionInr(item);
-
-                return (
-                  <Link key={item.id} href={`/college/${item.id}`}>
-                    <div className="bg-surface border border-line/10 rounded-xl p-4 hover:border-line/20 transition-all">
-                      <div className="flex justify-between items-start mb-3">
-                        <div>
-                          <div className="text-[10px] text-ink-3 font-mono mb-1">#{index + 1}</div>
-                          <h3 className="font-bold text-ink text-[13px] leading-tight">{item.college.shortName}</h3>
-                          <p className="text-[11px] text-ink-2 mt-0.5">{item.degree.shortName}</p>
-                        </div>
-                        <span className={`font-mono text-xl font-bold ${scoreTone}`}>
-                          {composite == null ? NO_DATA : composite.toFixed(0)}
-                        </span>
-                      </div>
-
-                      <div className="grid grid-cols-2 gap-2">
-                        <div>
-                          <div className="text-[9px] text-ink-3 font-mono uppercase">Tuition</div>
-                          <div className="font-mono text-ink-2 text-[12px]">
-                            {tuition == null ? NO_DATA : `₹${(tuition / 100000).toFixed(1)}L`}
-                          </div>
-                        </div>
-                        <div>
-                          <div className="text-[9px] text-ink-3 font-mono uppercase">Placement</div>
-                          <div className="font-mono text-ink-2 text-[12px]">
+                      return (
+                        <tr key={item.id} className="transition-colors hover:bg-elevated/[0.03]">
+                          <td className="p-4 font-mono text-ink-3 text-[12px]">{index + 1}</td>
+                          <td className="p-4">
+                            <Link href={`/college/${item.id}`} className="hover:text-ink transition group">
+                              <div className="font-semibold text-ink text-[13px]">{item.college.shortName}</div>
+                              <div className="text-[12px] text-ink-2 mt-0.5">{item.degree.shortName}</div>
+                            </Link>
+                          </td>
+                          <td className="p-4">
+                            <span className={`font-mono font-bold text-[13px] ${scoreTone}`}>
+                              {composite == null ? NO_DATA : composite.toFixed(1)}
+                            </span>
+                          </td>
+                          <td className="p-4">
+                            <span className={`badge ${badgeClass}`}>{item.meta.aiRiskLabel}</span>
+                          </td>
+                          <td className="p-4 font-mono text-ink-2 text-[13px]">
                             {placement == null ? NO_DATA : `${placement}%`}
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </Link>
-                );
-              })}
-            </div>
+                          </td>
+                          <td className="p-4 font-mono text-ink-2 text-[13px]">
+                            {tuition == null ? NO_DATA : `₹${(tuition / 100000).toFixed(1)}L`}
+                          </td>
+                          <td className="p-4">
+                            <Link
+                              href={`/college/${item.id}`}
+                              className="inline-flex items-center gap-1 text-[12px] font-semibold text-accent hover:underline"
+                            >
+                              View <ArrowRight size={12} />
+                            </Link>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            )}
+
+            {/* Mobile cards fallback when table mode selected on small screen */}
+            {viewMode === "table" && (
+              <div className="md:hidden grid gap-3 grid-cols-1 sm:grid-cols-2">
+                {filteredData.map((item, index) => (
+                  <CollegeCard key={item.id} record={item} rank={index + 1} />
+                ))}
+              </div>
+            )}
 
             {filteredData.length === 0 && (
               /* "Nothing matched" is a different state from "nothing indexed".

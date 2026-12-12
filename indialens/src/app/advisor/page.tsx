@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Shield, AlertTriangle, BookOpen, ArrowRight } from "lucide-react";
+import { Shield, BookOpen, ArrowRight, Sparkles, Users } from "lucide-react";
 import { AIModeStudio } from "@/components/AIModeStudio";
 import { PageHeader } from "@/components/PageHeader";
+import { GuidanceTrigger } from "@/components/GuidanceTrigger";
 
 export const metadata: Metadata = {
   title: "AI Mode — grounded search",
@@ -20,26 +21,11 @@ export const metadata: Metadata = {
  * the user can run, not an excerpt from a run.
  */
 const EXAMPLE_QUESTIONS = [
-  "What is the realistic salary trajectory for NIT Trichy ECE vs IIT Bombay CSE over 20 years?",
-  "How does AI automation risk differ between CA-ICAI and CFA + MBA career paths?",
-  "Is a ₹22L private engineering degree worth it when NIT seats are available at ₹6L?",
-  "What is the published placement rate at VIT Vellore CSE, after removing off-campus figures?",
-  "How does LSE Economics 2027 compare to Ashoka University for Indian students on a ₹50L budget?",
-];
-
-/**
- * What this is not.
- *
- * The claims here are about the *product's design*, and each one is checkable
- * against the running code rather than being a promise. They belong on the page
- * because a citation-first surface that will not state its own limits is not
- * asking for trust, it is demanding it.
- */
-const NOT_THIS = [
-  "A chatbot that generates placement statistics",
-  "An answer that states a fee, rank or salary no source supports",
-  "A college aggregator paid per lead to recommend a private college",
-  "A ranking that any institution can pay to move",
+  "Online MBA vs Executive MBA: which gives better 5-year payback for a working pro?",
+  "How does AI automation risk differ between CA and CFA + Finance career paths?",
+  "Is a ₹22L private engineering degree worth it vs an NIT seat at ₹6L?",
+  "Which Gen AI & cloud certifications add the highest salary uplift right now?",
+  "How does Germany zero-tuition MS compare to US STEM master's on a ₹40L budget?",
 ];
 
 export default function AdvisorPage({
@@ -49,41 +35,37 @@ export default function AdvisorPage({
 }) {
   return (
     <div className="page-shell">
-      {/* ── Standard bar ────────────────────────────────────────── */}
-      <div className="status-strip">
-        <div className="container-xl flex flex-wrap items-center gap-x-3 gap-y-1.5">
-          <Shield size={13} style={{ color: "var(--teal)" }} aria-hidden="true" />
-          <span className="t-muted">
-            <strong className="t-text">Every claim requires a live source.</strong>{" "}
-            Where a source does not support a number, the answer says it is
-            unverified rather than filling the gap.
-          </span>
-        </div>
-      </div>
-
       <div className="container-xl page-header">
-        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,1fr)_300px]">
+        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,1fr)_310px]">
           {/* ── Main ─────────────────────────────────────────────── */}
           <div className="min-w-0">
             <PageHeader
-              kicker="AI Mode"
+              kicker="1:1 AI Mentor"
               eyebrow={
                 <span className="badge badge-purple">
-                  <Shield size={10} aria-hidden="true" />
-                  Search-grounded · no uncited answers
+                  <Sparkles size={10} aria-hidden="true" />
+                  Live citations · Zero paid bias
                 </span>
               }
               title={
                 <>
-                  Ask with sources.
+                  Ask anything about courses,
                   <br />
-                  Map the path.
+                  degrees &amp; careers.
                 </>
               }
-              lead="A question box wired to a search-grounded engine, and a set of gates that only pass on what a live source actually supports. Catalogue programme IDs are attached only when they exist in our index."
+              lead="Get instant, source-backed answers comparing online MBAs, skill courses, college ROI, admissions cutoffs, and study abroad pathways."
+              actions={
+                <GuidanceTrigger
+                  label="Talk to a Human Advisor"
+                  defaultTrack="1:1 Career & Admissions Mentorship"
+                  variant="secondary"
+                  className="btn-secondary"
+                />
+              }
             />
 
-            <div className="mt-9">
+            <div className="mt-8">
               <AIModeStudio initialToken={searchParams.token} />
             </div>
           </div>
@@ -93,44 +75,40 @@ export default function AdvisorPage({
             <div className="panel">
               <div className="panel-head">
                 <span className="panel-title flex items-center gap-2">
-                  <AlertTriangle size={12} aria-hidden="true" />
-                  Not this
+                  <Users size={12} aria-hidden="true" />
+                  1:1 Human Counselling
                 </span>
               </div>
               <div className="panel-pad-sm">
-                <ul className="space-y-2">
-                  {NOT_THIS.map((item) => (
-                    <li key={item} className="flex items-start gap-2">
-                      <span
-                        aria-hidden="true"
-                        className="mt-0.5 shrink-0 text-[11px]"
-                        style={{ color: "var(--red)" }}
-                      >
-                        ✕
-                      </span>
-                      <span className="text-[12px] leading-relaxed t-muted">
-                        {item}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
+                <p className="text-[12.5px] leading-relaxed t-muted">
+                  Want a real advisor to help shortlist online courses, degrees,
+                  EMI options, or your admissions portfolio?
+                </p>
+                <div className="mt-3.5">
+                  <GuidanceTrigger
+                    label="Book Free 1:1 Call"
+                    defaultTrack="1:1 Career & Admissions Mentorship"
+                    variant="primary"
+                    className="btn-accent w-full justify-center py-2 text-[12.5px] font-semibold rounded-full inline-flex items-center gap-1.5"
+                  />
+                </div>
               </div>
             </div>
 
             <div className="panel">
               <div className="panel-head">
-                <span className="panel-title">Personalised answers</span>
+                <span className="panel-title">Personalised Roadmap</span>
               </div>
               <div className="panel-pad-sm">
-                <p className="text-[12px] leading-relaxed t-muted">
-                  Build your profile first. The advisor grounds its answers in
-                  your budget, psychometric traits and target programmes.
+                <p className="text-[12.5px] leading-relaxed t-muted">
+                  Take our 2-minute assessment so guidance adapts to your exact
+                  budget, strengths, and career goals.
                 </p>
                 <Link
                   href="/onboard"
                   className="btn-secondary mt-3.5 inline-flex w-full items-center justify-center gap-2"
                 >
-                  Build my profile
+                  Get Career Sorted (2 mins)
                   <ArrowRight size={13} aria-hidden="true" />
                 </Link>
               </div>
@@ -152,12 +130,17 @@ export default function AdvisorPage({
                       style={{ borderColor: "var(--border-subtle)" }}
                     >
                       <span className="text-[12px] leading-snug t-muted">
-                        &ldquo;{q.length > 72 ? q.slice(0, 70) + "…" : q}&rdquo;
+                        &ldquo;{q}&rdquo;
                       </span>
                     </li>
                   ))}
                 </ul>
               </div>
+            </div>
+
+            <div className="px-1 flex items-center gap-2 text-[11.5px] t-faint">
+              <Shield size={12} />
+              <span>Every factual figure links to its live web source.</span>
             </div>
           </aside>
         </div>

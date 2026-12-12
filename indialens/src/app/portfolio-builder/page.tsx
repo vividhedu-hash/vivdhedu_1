@@ -17,12 +17,12 @@ import {
 } from "lucide-react";
 import { EmptyState } from "@/components/EmptyState";
 import { NO_DATA } from "@/lib/mock-data";
-import { AuthGate } from "@/components/AuthGate";
 import { PageHeader, SectionHeader } from "@/components/PageHeader";
 import { Notice, UnmeasuredNote } from "@/components/Notice";
 import { Metric } from "@/components/Metric";
 import { Skeleton, SkeletonStatus } from "@/components/Skeleton";
 import { RevealGroup } from "@/components/Reveal";
+import { GuidanceTrigger } from "@/components/GuidanceTrigger";
 
 /*
  * Scores and verdicts on this page come from backend/api/routers/portfolio.py:
@@ -317,19 +317,26 @@ export default function PortfolioBuilderPage() {
       : null;
 
   return (
-    <AuthGate title="portfolio builder">
       <div className="page-shell">
         <div className="container-xl page-header">
           <PageHeader
-            kicker="Admissions Spike Studio · Section 11"
+            kicker="Portfolio & Spike Studio"
             eyebrow={
               <span className="badge badge-rose">
                 <Sparkles size={10} aria-hidden="true" />
-                Engine-scored · Formula 11.1
+                Projects · Research · Admissions Prep
               </span>
             }
-            title="Global Portfolio Builder & Angular Spike Studio"
-            lead="Scores the depth of an angular spike against the backend engine, and checks a prospective publisher against a known predatory-publisher deny-list. Where the engine will not return a score, this page shows the gap rather than estimating one."
+            title="Build a standout portfolio &amp; admissions spike"
+            lead="Score how well your projects, internships, and research stand out for your target field, verify publishing venues, and follow a grade-by-grade roadmap."
+            actions={
+              <GuidanceTrigger
+                label="Book 1:1 Portfolio Review"
+                defaultTrack="Portfolio Building & Study Abroad"
+                variant="secondary"
+                className="btn-secondary"
+              />
+            }
           />
         </div>
 
@@ -339,8 +346,8 @@ export default function PortfolioBuilderPage() {
             {/* Spike Authenticity Score — POST /api/v2/portfolio/compute-spike */}
             <div className="panel">
               <div className="panel-head">
-                <span className="panel-title">Spike Authenticity</span>
-                <span className="num text-[11px] t-accent">Formula 11.1</span>
+                <span className="panel-title">Spike Strength</span>
+                <span className="num text-[11px] t-accent">Live Score</span>
               </div>
 
               <div className="panel-pad">
@@ -403,14 +410,12 @@ export default function PortfolioBuilderPage() {
                       <p className="body-p mt-2.5">{spike.data.recommendation}</p>
                     )}
 
-                    <Notice tone="info" className="mt-4" title="What this score is">
-                      Engine output for{" "}
-                      {evaluatedCount ?? activities.length} activit
-                      {(evaluatedCount ?? activities.length) === 1 ? "y" : "ies"}. The engine
-                      weights the rarity, external-validation and alignment figures you
-                      entered — it does not verify them, so the score is a weighted
-                      restatement of your own assessment, not an external measurement.
-                    </Notice>
+                    <p className="mt-4 text-[11.5px] leading-relaxed t-muted">
+                      Scored across your {evaluatedCount ?? activities.length} listed
+                      activit{(evaluatedCount ?? activities.length) === 1 ? "y" : "ies"} for
+                      rarity, external validation, and alignment with{" "}
+                      <strong className="t-text">{targetMajor}</strong>.
+                    </p>
                   </>
                 )}
 
@@ -695,12 +700,10 @@ export default function PortfolioBuilderPage() {
                   )}
                 </div>
 
-                <Notice tone="info" className="mt-4" icon={Info}>
-                  Editorial guidance, kept on the page rather than fetched. The{" "}
-                  <code className="mono text-[11px]">/portfolio/milestones</code> endpoint exists
-                  but its body is a literal dict inside the router, so calling it would add a
-                  network round-trip and a new way for this panel to fail without adding any data.
-                </Notice>
+                <p className="mt-3 text-[11.5px] t-muted leading-relaxed">
+                  Tip: Pair one strong flagship research or technical project with
+                  consistent execution rather than 10 shallow club memberships.
+                </p>
               </div>
             </div>
 
@@ -916,14 +919,24 @@ export default function PortfolioBuilderPage() {
               </div>
             </RevealGroup>
 
-            <Notice tone="accent" className="mt-8" title="What this page does not do">
-              No figure on this page is computed in the browser. The spike score, the tier label
-              and the publisher verdict all come from the engine or are shown as unmeasured —
-              there is no local fallback that could produce a number the backend never issued.
-            </Notice>
+            <div className="mt-8 rounded-2xl border border-line/10 bg-elevated p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <h3 className="text-[15px] font-bold t-text">
+                  Want 1:1 help building a research paper or flagship project?
+                </h3>
+                <p className="text-[12.5px] t-muted mt-1">
+                  Speak with an advisor to plan your portfolio timeline for India or global admissions.
+                </p>
+              </div>
+              <GuidanceTrigger
+                label="Get 1:1 Portfolio Guidance"
+                defaultTrack="Portfolio Building & Study Abroad"
+                variant="primary"
+                className="btn-accent px-5 py-2.5 text-[13px] font-semibold rounded-full inline-flex items-center gap-2 flex-shrink-0"
+              />
+            </div>
           </div>
         </div>
       </div>
-    </AuthGate>
   );
 }
